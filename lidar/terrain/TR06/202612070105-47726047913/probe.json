@@ -1,0 +1,48 @@
+{
+ "note": "every 25th z16 tile, same heights",
+ "png_vstep_1/256": {
+  "count": 30,
+  "bytes_total": 1536392,
+  "bytes_mean": 51213,
+  "bytes_median": 59709,
+  "bytes_p95": 70603,
+  "bytes_min": 538,
+  "bytes_max": 71359
+ },
+ "png_vstep_0.0625": {
+  "count": 30,
+  "bytes_total": 572903,
+  "bytes_mean": 19097,
+  "bytes_median": 21441,
+  "bytes_p95": 30104,
+  "bytes_min": 463,
+  "bytes_max": 30424
+ },
+ "png_vstep_0.25": {
+  "count": 30,
+  "bytes_total": 279471,
+  "bytes_mean": 9316,
+  "bytes_median": 10688,
+  "bytes_p95": 15786,
+  "bytes_min": 446,
+  "bytes_max": 16040
+ },
+ "webp_vstep_0.0625": {
+  "count": 30,
+  "bytes_total": 343896,
+  "bytes_mean": 11463,
+  "bytes_median": 12908,
+  "bytes_p95": 18266,
+  "bytes_min": 168,
+  "bytes_max": 18636
+ },
+ "webp_vstep_1/256": {
+  "count": 30,
+  "bytes_total": 1033766,
+  "bytes_mean": 34459,
+  "bytes_median": 40387,
+  "bytes_p95": 46600,
+  "bytes_min": 194,
+  "bytes_max": 50062
+ }
+}

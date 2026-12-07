@@ -1,0 +1,52 @@
+{
+ "square": "TR06",
+ "bng_bbox": [
+  600000,
+  160000,
+  610000,
+  170000
+ ],
+ "crs": "EPSG:27700",
+ "source": "sourcecoop",
+ "product": "Environment Agency LIDAR Composite DTM, 1 m (National LIDAR Programme and earlier surveys)",
+ "publisher": "Environment Agency",
+ "licence": "OGL-3.0",
+ "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+ "host": "https://source.coop/rebalance-earth/ea-dem",
+ "fetched_utc": "2026-12-07T01:00:46Z",
+ "files": [
+  {
+   "url": "https://data.source.coop/rebalance-earth/ea-dem/DTM/LERC/TR06ne_DTM_1m.tif",
+   "file": "TR06ne_DTM_1m.tif",
+   "bytes": 7271113,
+   "sha256": "ce0195a8eae9ab2e4d800ea7b713ba567cbc230ab5396f010a0fd1441905f3b0",
+   "seconds": 2.0,
+   "variant": "LERC"
+  },
+  {
+   "url": "https://data.source.coop/rebalance-earth/ea-dem/DTM/LERC/TR06nw_DTM_1m.tif",
+   "file": "TR06nw_DTM_1m.tif",
+   "bytes": 13670617,
+   "sha256": "ae73bcf4f2683540af1710709f01da18bd00a3168f7c4b5f05489d90945a5520",
+   "seconds": 2.3,
+   "variant": "LERC"
+  },
+  {
+   "url": "https://data.source.coop/rebalance-earth/ea-dem/DTM/LERC/TR06se_DTM_1m.tif",
+   "file": "TR06se_DTM_1m.tif",
+   "bytes": 18182092,
+   "sha256": "a7627d33f338e5dfbefded9e7a8a1ff6bfef3eb6daf2f0163f2e64bc546728d4",
+   "seconds": 2.4,
+   "variant": "LERC"
+  },
+  {
+   "url": "https://data.source.coop/rebalance-earth/ea-dem/DTM/LERC/TR06sw_DTM_1m.tif",
+   "file": "TR06sw_DTM_1m.tif",
+   "bytes": 16193843,
+   "sha256": "929747d441944ea34c340c3e83668e5a65d69b2b0df22d560500d8f9b434c541",
+   "seconds": 2.4,
+   "variant": "LERC"
+  }
+ ],
+ "bytes": 55317665
+}
