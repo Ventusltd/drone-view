@@ -1,0 +1,270 @@
+{
+ "sites": {
+  "repd-6502": {
+   "errors": [],
+   "requests": {
+    "by_host": {
+     "earth-search.aws.element84.com": {
+      "failed": 0,
+      "requests": 22
+     },
+     "environment.data.gov.uk": {
+      "failed": 0,
+      "requests": 7
+     },
+     "metadata.maptiles.arcgis.com": {
+      "failed": 0,
+      "requests": 36
+     },
+     "planetarycomputer.microsoft.com": {
+      "failed": 0,
+      "requests": 3
+     },
+     "s3-us-west-2.amazonaws.com": {
+      "failed": 0,
+      "requests": 1
+     },
+     "services.arcgisonline.com": {
+      "failed": 0,
+      "requests": 5
+     },
+     "wayback.maptiles.arcgis.com": {
+      "failed": 0,
+      "requests": 90
+     }
+    },
+    "count": 164
+   },
+   "views": [
+    [
+     "basemap",
+     "available",
+     "2025-03-29"
+    ],
+    [
+     "wayback",
+     "available",
+     "2025-03-29"
+    ],
+    [
+     "wayback",
+     "available",
+     "2024-08-13"
+    ],
+    [
+     "wayback",
+     "available",
+     "2024-08-13"
+    ],
+    [
+     "wayback",
+     "available",
+     "2023-06-10"
+    ],
+    [
+     "wayback",
+     "available",
+     "2022-10-08"
+    ],
+    [
+     "wayback",
+     "available",
+     "2021-09-12"
+    ],
+    [
+     "wayback",
+     "available",
+     "2018-05-08"
+    ],
+    [
+     "wayback",
+     "available",
+     "2018-05-08"
+    ],
+    [
+     "wayback",
+     "available",
+     "2014-07-04"
+    ],
+    [
+     "wayback",
+     "available",
+     "2011-07-03"
+    ],
+    [
+     "optical",
+     "available",
+     "2026-11-23"
+    ],
+    [
+     "optical",
+     "available",
+     "2025-11-23"
+    ],
+    [
+     "optical",
+     "available",
+     "2026-08-25"
+    ],
+    [
+     "optical",
+     "available",
+     "2026-07-09"
+    ],
+    [
+     "change",
+     "available",
+     "2026-11-23"
+    ],
+    [
+     "radar",
+     "available",
+     "2026-12-06"
+    ],
+    [
+     "radar-water",
+     "available",
+     "2026-12-06"
+    ],
+    [
+     "flood-zones",
+     "available",
+     "2026-12-07"
+    ],
+    [
+     "flood-snapshot",
+     "available",
+     "2026-12-07T03:23:10Z"
+    ]
+   ]
+  },
+  "repd-6557": {
+   "errors": [],
+   "requests": {
+    "by_host": {
+     "earth-search.aws.element84.com": {
+      "failed": 0,
+      "requests": 14
+     },
+     "environment.data.gov.uk": {
+      "failed": 0,
+      "requests": 4
+     },
+     "metadata.maptiles.arcgis.com": {
+      "failed": 0,
+      "requests": 40
+     },
+     "planetarycomputer.microsoft.com": {
+      "failed": 0,
+      "requests": 3
+     },
+     "s3-us-west-2.amazonaws.com": {
+      "failed": 0,
+      "requests": 1
+     },
+     "services.arcgisonline.com": {
+      "failed": 0,
+      "requests": 5
+     },
+     "wayback.maptiles.arcgis.com": {
+      "failed": 0,
+      "requests": 100
+     }
+    },
+    "count": 167
+   },
+   "views": [
+    [
+     "basemap",
+     "available",
+     "2025-06-13"
+    ],
+    [
+     "wayback",
+     "available",
+     "2025-06-13"
+    ],
+    [
+     "wayback",
+     "available",
+     "2021-05-13"
+    ],
+    [
+     "wayback",
+     "available",
+     "2020-08-08"
+    ],
+    [
+     "wayback",
+     "available",
+     "2018-09-29"
+    ],
+    [
+     "wayback",
+     "available",
+     "2018-09-29"
+    ],
+    [
+     "wayback",
+     "available",
+     "2016-02-23"
+    ],
+    [
+     "wayback",
+     "available",
+     "2011-09-29"
+    ],
+    [
+     "wayback",
+     "available",
+     "2015-04-22"
+    ],
+    [
+     "optical",
+     "available",
+     "2026-12-03"
+    ],
+    [
+     "optical",
+     "available",
+     "2025-11-28"
+    ],
+    [
+     "optical",
+     "available",
+     "2026-09-22"
+    ],
+    [
+     "optical",
+     "available",
+     "2026-08-08"
+    ],
+    [
+     "change",
+     "available",
+     "2026-12-03"
+    ],
+    [
+     "radar",
+     "available",
+     "2026-12-06"
+    ],
+    [
+     "radar-water",
+     "available",
+     "2026-12-06"
+    ],
+    [
+     "flood-zones",
+     "available",
+     "2026-12-07"
+    ],
+    [
+     "flood-snapshot",
+     "available",
+     "2026-12-07T03:21:13Z"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "credit": "Environment Agency flood and river level data from the real-time data API (Beta)",
+ "label": "Environment Agency flood warnings and levels as of 2026-12-07T03:23:10Z; not live",
+ "licence": "Open Government Licence v3.0 (Environment Agency real-time flood-monitoring API)",
+ "live": false,
+ "live_sources": {
+  "latest_readings": "https://environment.data.gov.uk/flood-monitoring/id/stations/{station}/readings?latest",
+  "rule": "live only when read in the browser at view time, each value shown with its own dateTime",
+  "stations": "https://environment.data.gov.uk/flood-monitoring/id/stations?lat={lat}&long={lon}&dist={km}",
+  "warnings": "https://environment.data.gov.uk/flood-monitoring/id/floods?lat={lat}&long={lon}&dist={km}"
+ },
+ "retrieved_utc": "2026-12-07T03:23:10Z",
+ "stations": [
+  {
+   "km_from_box_centre": 1.68,
+   "label": "Rainfall station",
+   "lat": 51.324099,
+   "latest": [
+    {
+     "measure": "flood-monitoring/id/measures/E3281-rainfall-tipping_bucket_raingauge-t-15_min-mm",
+     "time": "2026-12-07T03:00:00Z",
+     "value": 0.0
+    }
+   ],
+   "lon": 0.908555,
+   "river": null,
+   "station": "E3281"
+  }
+ ],
+ "warnings_in_force": []
+}
