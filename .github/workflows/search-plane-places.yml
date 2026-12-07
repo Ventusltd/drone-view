@@ -1,0 +1,49 @@
+# Builds a new search-plane generation WITH towns and postcode units from OS Open Names (OGL), which the machine that built
+# generation 202612070200 could not download. Run by hand (Actions > search-plane-places > Run workflow) once this file is on
+# main. It never writes to the repository: it uploads the new generation as an artifact; a pull request then adds that
+# folder under data/search/ and moves data/search/current.json (generations are never edited).
+name: search-plane-places
+on:
+  workflow_dispatch:
+    inputs:
+      generation:
+        description: 'New generation id, yyyymmddhhmm (must not exist under data/search/)'
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: GridAtlas at the pinned commit (atlas-v9 lines, substations and places; the REPD Parquet and its manifest)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: Ventusltd/gridatlas
+          ref: 7425d7121e7f2adbcdc7fec458c76122fc5c0682
+          path: _gridatlas
+          persist-credentials: false
+      - name: The pinned builder engine
+        run: python3 -m pip install --disable-pip-version-check duckdb==1.1.3
+      - name: OS Open Names (GB, CSV) from the OS Data Hub downloads API
+        run: |
+          set -euo pipefail
+          mkdir -p _src
+          curl -fsSL --retry 3 -o _src/opname_csv_gb.zip 'https://api.os.uk/downloads/v1/products/OpenNames/downloads?area=GB&format=CSV&redirect'
+          sha256sum _src/opname_csv_gb.zip | tee _src/opname_csv_gb.zip.sha256
+          unzip -l _src/opname_csv_gb.zip | tail -3
+      - name: Build the generation
+        run: |
+          set -euo pipefail
+          case "${{ inputs.generation }}" in ([0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]) ;; (*) echo "generation must be yyyymmddhhmm"; exit 1;; esac
+          python3 search/build/build_search_plane.py --generation "${{ inputs.generation }}" --gridatlas _gridatlas --out _out --open-names _src/opname_csv_gb.zip
+          du -sh "_out/${{ inputs.generation }}"
+      - name: Upload the generation (a pull request adds it; nothing is committed here)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: search-plane-${{ inputs.generation }}
+          path: _out/${{ inputs.generation }}
+          if-no-files-found: error

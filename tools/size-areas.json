@@ -1,0 +1,11 @@
+{
+  "schema": "drone-view.size-areas.v1",
+  "rule": "Each area of docs/BUDGET.md and the folders that count towards it. A file in no folder below counts as code (the default area).",
+  "areas": {
+    "Code (shell + cartridges)": { "default": true, "paths": ["src/", "tools/", "tests/", "search/", ".github/", "docs/"] },
+    "Search plane (Parquet for DuckDB-WASM)": { "paths": ["data/search/"] },
+    "Drawing tiles (lines, pylons)": { "paths": ["data/tiles/"] },
+    "LiDAR (derived height tiles, pmtiles, hillshade)": { "paths": ["data/lidar/"] },
+    "Headroom": { "paths": [] }
+  }
+}

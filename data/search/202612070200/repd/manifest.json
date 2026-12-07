@@ -1,0 +1,855 @@
+{
+ "schema": "drone-view.search-dataset.v1",
+ "dataset": "repd",
+ "generation": "202612070200",
+ "description": "Renewable Energy Planning Database projects (DESNZ), one row per REPD reference, in 1-degree tiles.",
+ "partition_key": "tile",
+ "licence": "OGL-UK-3.0",
+ "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+ "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Renewable Energy Planning Database); typed by GridAtlas V9.",
+ "sources": [
+  {
+   "name": "GridAtlas REPD Parquet (DESNZ REPD, typed by DuckDB 1.3.2)",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "generation": "202611132345",
+   "date": "2026-11-13",
+   "licence": "OGL-UK-3.0",
+   "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "upstream": {
+    "publisher": "Department for Energy Security and Net Zero",
+    "file": "REPD_2026Q3_cleaned.csv",
+    "url": "https://assets.publishing.service.gov.uk/media/6af42ff0a4004bdbe54e54a5/REPD_Publication_Q3_2026.csv",
+    "sha256": "d937ae16ad07f43caaaa25b4cee56399e1e9b9bb2ae5ecb7bc88cf9bc092e4b9",
+    "official_sha256": "48e76c49f33a1090e78108d1ea9bfe689b35963ea3be1bb4f6516d038a5ff862",
+    "published": "UNVERIFIED"
+   },
+   "path": "data/repd_projects_202611132345.parquet",
+   "bytes": 1488420,
+   "sha256": "cc9b7f046fe24497114c9cc356d7d0e54830890722af90a83c397eab1056d789"
+  },
+  {
+   "name": "GridAtlas REPD manifest (pins the Parquet SHA-256)",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "licence": "OGL-UK-3.0",
+   "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "path": "data/repd_v9_manifest_202611132345.json",
+   "bytes": 4572,
+   "sha256": "b90bda5acaa2ff2a3bddd0267a6814ea599c915f0284920f4d354c8c5447f3fb"
+  }
+ ],
+ "notes": [
+  "capacity_mw is NULL where the register states no capacity (0 or blank in the source): capacity_stated is false. Unknown is never 0 MW.",
+  "operator is NULL unless the register published it as REPD_AS_PUBLISHED (an applicant may be a private person).",
+  "Two projects at one point with one name (Cleve Hill solar 6502 and battery 7856) are two rows: nothing is merged by name.",
+  "Locations are the register's own coordinates; proximity never establishes a project's identity."
+ ],
+ "counts": {
+  "rows": 11329,
+  "capacity_not_stated": 1126,
+  "operator_withheld": 1768,
+  "without_point": 0
+ },
+ "lookup": {
+  "path": "lookup.parquet",
+  "columns": [
+   "repd_ref",
+   "name_norm",
+   "postcode_norm",
+   "tile"
+  ],
+  "use": "read first for a name or a postcode, then only the tiles it names"
+ },
+ "columns": [
+  {
+   "name": "repd_ref",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "name",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "name_norm",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "address",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "postcode",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "postcode_norm",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "postcode_valid",
+   "type": "BOOLEAN"
+  },
+  {
+   "name": "county",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "region",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "country",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "planning_authority",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "technology",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "repd_technology",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "status",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "capacity_mw",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "capacity_stated",
+   "type": "BOOLEAN"
+  },
+  {
+   "name": "operator",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "lat",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "lon",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "tile",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "source_row",
+   "type": "INTEGER"
+  },
+  {
+   "name": "source_record_updated",
+   "type": "VARCHAR"
+  }
+ ],
+ "files": [
+  {
+   "path": "tile=49_-8/part-0.parquet",
+   "partition": {
+    "tile": "49_-8"
+   },
+   "rows": 36,
+   "bytes": 7630,
+   "sha256": "77fd9d356ecbff8ebd1dd2c8014a83d8e1181f69d71693cbc3bab7dc589005d1"
+  },
+  {
+   "path": "tile=50_-1/part-0.parquet",
+   "partition": {
+    "tile": "50_-1"
+   },
+   "rows": 84,
+   "bytes": 13523,
+   "sha256": "8cc25c9935c77f257d195e49f8e15b050bc9bdaf8ecf152a8946f99e87ec7744"
+  },
+  {
+   "path": "tile=50_-2/part-0.parquet",
+   "partition": {
+    "tile": "50_-2"
+   },
+   "rows": 216,
+   "bytes": 25591,
+   "sha256": "17648cee6821afb49c0cd13f84fff1de0b95f9c1216bbdcd647ff8d6ea7fc410"
+  },
+  {
+   "path": "tile=50_-3/part-0.parquet",
+   "partition": {
+    "tile": "50_-3"
+   },
+   "rows": 127,
+   "bytes": 16702,
+   "sha256": "ccb80fe7d40c69d461c6f389e36456eff4e3b26845ec6c3b97e66965fb0c32f1"
+  },
+  {
+   "path": "tile=50_-4/part-0.parquet",
+   "partition": {
+    "tile": "50_-4"
+   },
+   "rows": 155,
+   "bytes": 19104,
+   "sha256": "9d0a363efb665637db50ada3146a1649578ecb3cd038391a40a2bd9f6c47507a"
+  },
+  {
+   "path": "tile=50_-5/part-0.parquet",
+   "partition": {
+    "tile": "50_-5"
+   },
+   "rows": 233,
+   "bytes": 25231,
+   "sha256": "6941c27935037d9115f4f7323dca1f8552936e8c332382f40b8b03c8bbb0e729"
+  },
+  {
+   "path": "tile=50_-6/part-0.parquet",
+   "partition": {
+    "tile": "50_-6"
+   },
+   "rows": 81,
+   "bytes": 12548,
+   "sha256": "696740a8f28960e4a206d743d3c731b656c7e3219186399401e2c63b90c8c98d"
+  },
+  {
+   "path": "tile=50_0/part-0.parquet",
+   "partition": {
+    "tile": "50_0"
+   },
+   "rows": 83,
+   "bytes": 12541,
+   "sha256": "778486d660335c3644795561f85af9a70d436a7a386a81a88dddf64f28ff1873"
+  },
+  {
+   "path": "tile=51_-1/part-0.parquet",
+   "partition": {
+    "tile": "51_-1"
+   },
+   "rows": 682,
+   "bytes": 68855,
+   "sha256": "406c2155fb097da58796f6f8bd1d7f8534abf41c4fbd1b8466dd6bd542081ceb"
+  },
+  {
+   "path": "tile=51_-2/part-0.parquet",
+   "partition": {
+    "tile": "51_-2"
+   },
+   "rows": 393,
+   "bytes": 40663,
+   "sha256": "f30b4b189c29f8ede01ff2528e77ff076d7745f61694da1d284783454891f6a9"
+  },
+  {
+   "path": "tile=51_-3/part-0.parquet",
+   "partition": {
+    "tile": "51_-3"
+   },
+   "rows": 562,
+   "bytes": 55795,
+   "sha256": "589d712c6c10cd08d33d8f5512965cbeb89c29a9497bdc914e90e777c77ace39"
+  },
+  {
+   "path": "tile=51_-4/part-0.parquet",
+   "partition": {
+    "tile": "51_-4"
+   },
+   "rows": 324,
+   "bytes": 35020,
+   "sha256": "5d92099098e0c11acbae1a4bda9850ed76af33305ce4e4f0706cca5f01164837"
+  },
+  {
+   "path": "tile=51_-5/part-0.parquet",
+   "partition": {
+    "tile": "51_-5"
+   },
+   "rows": 141,
+   "bytes": 18248,
+   "sha256": "0803fbe59a2a49b5c01906033a962196467979fdb1da86c78ede6a2aecbab243"
+  },
+  {
+   "path": "tile=51_-6/part-0.parquet",
+   "partition": {
+    "tile": "51_-6"
+   },
+   "rows": 19,
+   "bytes": 6540,
+   "sha256": "33e29f4d9baee2c35e15e05b3f8d080c40a2bbbe1d4686d67fd5fa918ce497b9"
+  },
+  {
+   "path": "tile=51_0/part-0.parquet",
+   "partition": {
+    "tile": "51_0"
+   },
+   "rows": 578,
+   "bytes": 58225,
+   "sha256": "2c83529f7e5abfd0ee0015c89fa0440961ec1b59e8c34669e13da1e3e6dcce91"
+  },
+  {
+   "path": "tile=51_1/part-0.parquet",
+   "partition": {
+    "tile": "51_1"
+   },
+   "rows": 117,
+   "bytes": 16400,
+   "sha256": "3a6e9c677e6187dbec5dcf80ae0d0983f569c146676de31c453aa14e2f6b15af"
+  },
+  {
+   "path": "tile=51_2/part-0.parquet",
+   "partition": {
+    "tile": "51_2"
+   },
+   "rows": 1,
+   "bytes": 3530,
+   "sha256": "d750d1d332394e7b7e9d268a14c0e34ed390977b136ee500028432d279a045ed"
+  },
+  {
+   "path": "tile=52_-1/part-0.parquet",
+   "partition": {
+    "tile": "52_-1"
+   },
+   "rows": 541,
+   "bytes": 53088,
+   "sha256": "c8482b077f91149567370f8206d459b8233004fc366e8e1dc339307fc4fcc1d7"
+  },
+  {
+   "path": "tile=52_-2/part-0.parquet",
+   "partition": {
+    "tile": "52_-2"
+   },
+   "rows": 772,
+   "bytes": 76437,
+   "sha256": "266cfbcef3f38c5ddac2eb43413b36527c2da59317929e9a8b75fcf446faa265"
+  },
+  {
+   "path": "tile=52_-3/part-0.parquet",
+   "partition": {
+    "tile": "52_-3"
+   },
+   "rows": 393,
+   "bytes": 41588,
+   "sha256": "c255f3678b5baaf5d3f2bdccb38b4bf27a15710ca9840dc157888cbc113d1a1d"
+  },
+  {
+   "path": "tile=52_-4/part-0.parquet",
+   "partition": {
+    "tile": "52_-4"
+   },
+   "rows": 88,
+   "bytes": 13189,
+   "sha256": "1bec821b20171729067bfde70c3bda318e0727b23ed26d93c5f7c77f47c83ab9"
+  },
+  {
+   "path": "tile=52_-5/part-0.parquet",
+   "partition": {
+    "tile": "52_-5"
+   },
+   "rows": 24,
+   "bytes": 6659,
+   "sha256": "63c71506c14734598476dee3f586f4a88b6bf029c9fb319938d26cd8d193ae5c"
+  },
+  {
+   "path": "tile=52_0/part-0.parquet",
+   "partition": {
+    "tile": "52_0"
+   },
+   "rows": 309,
+   "bytes": 33297,
+   "sha256": "b248fd04badc08e6a3a5b5e1b5132567766aa0dd26aae372cc60269f4dcd2cb9"
+  },
+  {
+   "path": "tile=52_1/part-0.parquet",
+   "partition": {
+    "tile": "52_1"
+   },
+   "rows": 252,
+   "bytes": 27651,
+   "sha256": "9a871e0d05dd66e523383d2281a41c0c94f7660f0a3f5124a01a1286c38eafbc"
+  },
+  {
+   "path": "tile=52_2/part-0.parquet",
+   "partition": {
+    "tile": "52_2"
+   },
+   "rows": 4,
+   "bytes": 4187,
+   "sha256": "03cf38e44bde02da43c02b4a7859f6c9be160321e03cc62b5a1e4c23b316304a"
+  },
+  {
+   "path": "tile=53_-1/part-0.parquet",
+   "partition": {
+    "tile": "53_-1"
+   },
+   "rows": 452,
+   "bytes": 45837,
+   "sha256": "1b6d4147a491ceffda5a3a5a6879b142ac4b00beef26201253616b2c447bdbbc"
+  },
+  {
+   "path": "tile=53_-2/part-0.parquet",
+   "partition": {
+    "tile": "53_-2"
+   },
+   "rows": 667,
+   "bytes": 66456,
+   "sha256": "2bbc4d3b7425f8736b7e623d011ed522f43d8fdb4b1e466b4cb0f7ecb5eb265a"
+  },
+  {
+   "path": "tile=53_-3/part-0.parquet",
+   "partition": {
+    "tile": "53_-3"
+   },
+   "rows": 719,
+   "bytes": 72053,
+   "sha256": "4603c4eecf376da0dad76d9185e4f8e4b308f01a74c312485be512e8169ed3d9"
+  },
+  {
+   "path": "tile=53_-4/part-0.parquet",
+   "partition": {
+    "tile": "53_-4"
+   },
+   "rows": 107,
+   "bytes": 15778,
+   "sha256": "18060fae291a98bae7a2bf9477d88203753f8bf782010caa99400ee561373df1"
+  },
+  {
+   "path": "tile=53_-5/part-0.parquet",
+   "partition": {
+    "tile": "53_-5"
+   },
+   "rows": 29,
+   "bytes": 7595,
+   "sha256": "75899555cdda5905164cf7db0a2d65eb57d7816f6029fb1fe51ca64df16b4c36"
+  },
+  {
+   "path": "tile=53_0/part-0.parquet",
+   "partition": {
+    "tile": "53_0"
+   },
+   "rows": 49,
+   "bytes": 9487,
+   "sha256": "96431937662798ab68a74caccc01591cb089c7baa335828db8095883ab300c8d"
+  },
+  {
+   "path": "tile=53_1/part-0.parquet",
+   "partition": {
+    "tile": "53_1"
+   },
+   "rows": 8,
+   "bytes": 4655,
+   "sha256": "5ece5e1dc462ce68d091d31d87a3f04a5157d23bff7210cd390e88344d306f29"
+  },
+  {
+   "path": "tile=54_-1/part-0.parquet",
+   "partition": {
+    "tile": "54_-1"
+   },
+   "rows": 75,
+   "bytes": 12760,
+   "sha256": "2b3624bfde7b556bebfbfc1d63720651b2421c89cf86be42889d7fbf6c758484"
+  },
+  {
+   "path": "tile=54_-2/part-0.parquet",
+   "partition": {
+    "tile": "54_-2"
+   },
+   "rows": 429,
+   "bytes": 44954,
+   "sha256": "31034f99b36c5d2b4fbb7cad92e5be46e34c39f50b770cb058335b44fb24b684"
+  },
+  {
+   "path": "tile=54_-3/part-0.parquet",
+   "partition": {
+    "tile": "54_-3"
+   },
+   "rows": 79,
+   "bytes": 12950,
+   "sha256": "75ea700a52cfa75a06f47fa64f4dc6d1745ee2c3a898caa91a7871f731f76f6c"
+  },
+  {
+   "path": "tile=54_-4/part-0.parquet",
+   "partition": {
+    "tile": "54_-4"
+   },
+   "rows": 107,
+   "bytes": 14943,
+   "sha256": "e4c8a739f5ef6871740a6ea97a7b44783435abfa3fa8516191bfb4674e12f5dd"
+  },
+  {
+   "path": "tile=54_-5/part-0.parquet",
+   "partition": {
+    "tile": "54_-5"
+   },
+   "rows": 35,
+   "bytes": 8131,
+   "sha256": "582bca6e3e37b2fd3284bdac82b4f973861b3cb99557f650040177a101a7a110"
+  },
+  {
+   "path": "tile=54_-6/part-0.parquet",
+   "partition": {
+    "tile": "54_-6"
+   },
+   "rows": 44,
+   "bytes": 9223,
+   "sha256": "24e8e5e914f3ee501b4cecfbd81694b6263d1d6c94d08cec111825f1341c322c"
+  },
+  {
+   "path": "tile=54_-7/part-0.parquet",
+   "partition": {
+    "tile": "54_-7"
+   },
+   "rows": 181,
+   "bytes": 20887,
+   "sha256": "37ce26642a67455bf4afdc7fa655cc88214f836d8848204b3494e6d2d43cf026"
+  },
+  {
+   "path": "tile=54_-8/part-0.parquet",
+   "partition": {
+    "tile": "54_-8"
+   },
+   "rows": 145,
+   "bytes": 16990,
+   "sha256": "03ab322b9b51c548f386fd9f1ea9fd2ba5b1e29d57c6706db56fce79e066a6d2"
+  },
+  {
+   "path": "tile=54_-9/part-0.parquet",
+   "partition": {
+    "tile": "54_-9"
+   },
+   "rows": 2,
+   "bytes": 3902,
+   "sha256": "6102e45e63bc9fa4fadad42d3d115f71d8839c201787d06cb070c7844f52ca6b"
+  },
+  {
+   "path": "tile=55_-2/part-0.parquet",
+   "partition": {
+    "tile": "55_-2"
+   },
+   "rows": 99,
+   "bytes": 14581,
+   "sha256": "e1936ca0fc3ccef0328a2ef71ccbf5797763468939b0c1a7ef86eddc0816869d"
+  },
+  {
+   "path": "tile=55_-3/part-0.parquet",
+   "partition": {
+    "tile": "55_-3"
+   },
+   "rows": 116,
+   "bytes": 15111,
+   "sha256": "9c45fd1312076b6b4951f186191a03d9bdd2564d664b82722195fe7882f05384"
+  },
+  {
+   "path": "tile=55_-4/part-0.parquet",
+   "partition": {
+    "tile": "55_-4"
+   },
+   "rows": 285,
+   "bytes": 28837,
+   "sha256": "c69a061929afc2e09cfed4782bc6d52609f117cd270b619bee9dcfbfb7f8f6ab"
+  },
+  {
+   "path": "tile=55_-5/part-0.parquet",
+   "partition": {
+    "tile": "55_-5"
+   },
+   "rows": 338,
+   "bytes": 34466,
+   "sha256": "9b4e2d917568929c5ccbf99682c6d76d3286b3b561dd285208104b686c5eee67"
+  },
+  {
+   "path": "tile=55_-6/part-0.parquet",
+   "partition": {
+    "tile": "55_-6"
+   },
+   "rows": 32,
+   "bytes": 7675,
+   "sha256": "114d46938d82376c7816413a757d7a8946397d165525337e950c906640bab329"
+  },
+  {
+   "path": "tile=55_-7/part-0.parquet",
+   "partition": {
+    "tile": "55_-7"
+   },
+   "rows": 44,
+   "bytes": 9050,
+   "sha256": "7f7d922ec005ae79376df10a8c881911643ac980ae78669fd6b3eb3ec097eec4"
+  },
+  {
+   "path": "tile=55_-8/part-0.parquet",
+   "partition": {
+    "tile": "55_-8"
+   },
+   "rows": 6,
+   "bytes": 5370,
+   "sha256": "321ce5bb7c0be536ea26015552870b2aac94fc69ff8b3f6594454954b520c97b"
+  },
+  {
+   "path": "tile=55_1/part-0.parquet",
+   "partition": {
+    "tile": "55_1"
+   },
+   "rows": 1,
+   "bytes": 3876,
+   "sha256": "371daf3d3656c168f1e06c1e243e206b27e56bf5b2fd38726d788b2979950066"
+  },
+  {
+   "path": "tile=55_2/part-0.parquet",
+   "partition": {
+    "tile": "55_2"
+   },
+   "rows": 2,
+   "bytes": 4057,
+   "sha256": "9f9fef2ec6816b73e389cbd91389858acd69f6340ad6b7d642391a1043042d58"
+  },
+  {
+   "path": "tile=56_-1/part-0.parquet",
+   "partition": {
+    "tile": "56_-1"
+   },
+   "rows": 1,
+   "bytes": 3145,
+   "sha256": "f1a303aaff9167a938fc33b974781a36ea669ba8738c7df130ae3fb09f6e79a8"
+  },
+  {
+   "path": "tile=56_-2/part-0.parquet",
+   "partition": {
+    "tile": "56_-2"
+   },
+   "rows": 4,
+   "bytes": 4452,
+   "sha256": "ca38e82384d9fd4bef04bd1922ee7a8bf7a9b7d69bcdece0894ed580c38eca05"
+  },
+  {
+   "path": "tile=56_-3/part-0.parquet",
+   "partition": {
+    "tile": "56_-3"
+   },
+   "rows": 113,
+   "bytes": 15695,
+   "sha256": "390e471394063db9a045e934e12e5a1b148c27e5c87ab5d72592fca874a22382"
+  },
+  {
+   "path": "tile=56_-4/part-0.parquet",
+   "partition": {
+    "tile": "56_-4"
+   },
+   "rows": 214,
+   "bytes": 24175,
+   "sha256": "d1d92ffca150e95b5d83e6aa98cdfb4696d4897fd1c6aea8648250e74a62dbcc"
+  },
+  {
+   "path": "tile=56_-5/part-0.parquet",
+   "partition": {
+    "tile": "56_-5"
+   },
+   "rows": 52,
+   "bytes": 9574,
+   "sha256": "c6a7ff9203caa3c4bc2c67b72fd30f853e794c5c1edab0d865d974ce111aa2bd"
+  },
+  {
+   "path": "tile=56_-6/part-0.parquet",
+   "partition": {
+    "tile": "56_-6"
+   },
+   "rows": 58,
+   "bytes": 9441,
+   "sha256": "ab309a4d455bd5ce6dba4c6d4a917958d1c4507a42a7e1e9df4738c124293b58"
+  },
+  {
+   "path": "tile=56_-7/part-0.parquet",
+   "partition": {
+    "tile": "56_-7"
+   },
+   "rows": 3,
+   "bytes": 4268,
+   "sha256": "ae0d1f197cb8d8fb4d161c07464b67932d8109631be06b01d9fb0bca9a5d955d"
+  },
+  {
+   "path": "tile=57_-1/part-0.parquet",
+   "partition": {
+    "tile": "57_-1"
+   },
+   "rows": 1,
+   "bytes": 3596,
+   "sha256": "605d584bbbad57211de16ed7c44a330dbd214857056fa212eac2ef476fda118f"
+  },
+  {
+   "path": "tile=57_-2/part-0.parquet",
+   "partition": {
+    "tile": "57_-2"
+   },
+   "rows": 29,
+   "bytes": 7218,
+   "sha256": "fb29274dd85376af2c5bccde1454f4a132c605e13f1640cfe237f7e74e7c14b4"
+  },
+  {
+   "path": "tile=57_-3/part-0.parquet",
+   "partition": {
+    "tile": "57_-3"
+   },
+   "rows": 179,
+   "bytes": 20578,
+   "sha256": "530c26100f540f973c3aa302f7617bdd6216aae8cdab71f953a6b945d0cc7ff8"
+  },
+  {
+   "path": "tile=57_-4/part-0.parquet",
+   "partition": {
+    "tile": "57_-4"
+   },
+   "rows": 57,
+   "bytes": 9405,
+   "sha256": "ddc01df46e0434bb9c2d7bb4f9bdb77ca4ecc03e5846beee9f0d15d5d82ba4a4"
+  },
+  {
+   "path": "tile=57_-5/part-0.parquet",
+   "partition": {
+    "tile": "57_-5"
+   },
+   "rows": 124,
+   "bytes": 14580,
+   "sha256": "a98c1640b1930179f68c03e8be964e3d13ae396d9141b3f4a557cc815c6938d8"
+  },
+  {
+   "path": "tile=57_-6/part-0.parquet",
+   "partition": {
+    "tile": "57_-6"
+   },
+   "rows": 23,
+   "bytes": 6426,
+   "sha256": "6ebdce3f93689c7689c8810a52bfdd09fccadb6b51c8385dc50b26aebbd37130"
+  },
+  {
+   "path": "tile=57_-7/part-0.parquet",
+   "partition": {
+    "tile": "57_-7"
+   },
+   "rows": 13,
+   "bytes": 5543,
+   "sha256": "3cafeebfcb38a65b7d36cee430c5e90455e642debac246d470368e354764485d"
+  },
+  {
+   "path": "tile=57_-8/part-0.parquet",
+   "partition": {
+    "tile": "57_-8"
+   },
+   "rows": 1,
+   "bytes": 3352,
+   "sha256": "1d537be8b204b0c37194dbe09f950795b4e8f1c0a7fb4c819d0b18d5cb52a1c2"
+  },
+  {
+   "path": "tile=57_1/part-0.parquet",
+   "partition": {
+    "tile": "57_1"
+   },
+   "rows": 1,
+   "bytes": 3437,
+   "sha256": "2b4d7d06a123373be6a07b7f6644b8ddcad1476900deb778f6e85321b6f80d3f"
+  },
+  {
+   "path": "tile=58_-3/part-0.parquet",
+   "partition": {
+    "tile": "58_-3"
+   },
+   "rows": 8,
+   "bytes": 4851,
+   "sha256": "e1eb17235131d2ee81405facd3001f05a88dc220c00b3eec4620920c164aaed1"
+  },
+  {
+   "path": "tile=58_-4/part-0.parquet",
+   "partition": {
+    "tile": "58_-4"
+   },
+   "rows": 91,
+   "bytes": 12277,
+   "sha256": "d43c4cedd7478cdff1ff679d341cf816e79a6d21052ef8f5f7b0be5aaf157f84"
+  },
+  {
+   "path": "tile=58_-5/part-0.parquet",
+   "partition": {
+    "tile": "58_-5"
+   },
+   "rows": 33,
+   "bytes": 6960,
+   "sha256": "d75de49046e1d3d40449e4b4a04946be4a7bae615690175cfeab3a8dcddf12e8"
+  },
+  {
+   "path": "tile=58_-6/part-0.parquet",
+   "partition": {
+    "tile": "58_-6"
+   },
+   "rows": 2,
+   "bytes": 4302,
+   "sha256": "72cf21336104545c3c53571c4193b054dd5bcab117aeec4f00a52af01288c649"
+  },
+  {
+   "path": "tile=58_-7/part-0.parquet",
+   "partition": {
+    "tile": "58_-7"
+   },
+   "rows": 11,
+   "bytes": 5182,
+   "sha256": "dd45971b262246c34f88f9a2292a3d1363402575fab7c91488c7dd2960b943e7"
+  },
+  {
+   "path": "tile=59_-3/part-0.parquet",
+   "partition": {
+    "tile": "59_-3"
+   },
+   "rows": 14,
+   "bytes": 5403,
+   "sha256": "f74b457b406f39f3b19af25776d5c6f02f6065373562afb47ab9cd9a47ef8306"
+  },
+  {
+   "path": "tile=59_-4/part-0.parquet",
+   "partition": {
+    "tile": "59_-4"
+   },
+   "rows": 10,
+   "bytes": 4921,
+   "sha256": "c89b306bd5a6e8f2b488edd4729aaedd6bf74818633562ba5435c711020014de"
+  },
+  {
+   "path": "tile=60_-2/part-0.parquet",
+   "partition": {
+    "tile": "60_-2"
+   },
+   "rows": 20,
+   "bytes": 6329,
+   "sha256": "1ef1c8c676083209fdf6907c9a643b9fddf2537d0146ea1cdeb78fdaf0518779"
+  },
+  {
+   "path": "tile=60_-3/part-0.parquet",
+   "partition": {
+    "tile": "60_-3"
+   },
+   "rows": 1,
+   "bytes": 3497,
+   "sha256": "cdd083f339b2e962010396100f640cefd7bd755b579853a9fecd4abaaa62cafd"
+  },
+  {
+   "path": "lookup.parquet",
+   "partition": null,
+   "role": "lookup",
+   "rows": 11329,
+   "bytes": 225806,
+   "sha256": "3fa0f9c0c74e86f7c58fe7d3cd1f608557979cad1f893a8d3c9a0795987165bf"
+  }
+ ],
+ "rows": 11329,
+ "bytes": 1606279,
+ "builder": {
+  "path": "search/build/build_search_plane.py",
+  "sha256": "9665909fb4b7d2bb32cdc2905a7fe5898fdd0885ba1aee08c458d6e367ca18cd"
+ },
+ "engine": {
+  "duckdb": "1.1.3",
+  "reader": "DuckDB-WASM 1.29.0 (DuckDB core 1.1.1)"
+ },
+ "parquet": {
+  "compression": "ZSTD",
+  "row_group_size": 4096,
+  "hive_style_paths": true,
+  "read_with": "hive_partitioning = false (the key is also a column)"
+ }
+}

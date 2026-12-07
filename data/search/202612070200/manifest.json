@@ -1,0 +1,61 @@
+{
+ "schema": "drone-view.search-plane.v1",
+ "generation": "202612070200",
+ "engine": {
+  "duckdb": "1.1.3",
+  "reader": "DuckDB-WASM 1.29.0 (DuckDB core 1.1.1)"
+ },
+ "builder": {
+  "path": "search/build/build_search_plane.py",
+  "sha256": "9665909fb4b7d2bb32cdc2905a7fe5898fdd0885ba1aee08c458d6e367ca18cd"
+ },
+ "parquet": {
+  "compression": "ZSTD",
+  "row_group_size": 4096,
+  "hive_style_paths": true,
+  "read_with": "hive_partitioning = false (the key is also a column)"
+ },
+ "rules": [
+  "Search plane only: nothing here is read to draw (GridAtlas AGENTS.md: search and drawing are separate data planes).",
+  "Unknown is never zero. Illustrative public data, not live."
+ ],
+ "datasets": [
+  {
+   "name": "substations",
+   "manifest": "substations/manifest.json",
+   "manifest_sha256": "ac1ffb3e5a9845b438a68643cb4f6cd080eaf61180fe2837723accdaf3afdab0",
+   "rows": 8782,
+   "bytes": 315609,
+   "files": 7,
+   "licence": "ODbL-1.0"
+  },
+  {
+   "name": "lines",
+   "manifest": "lines/manifest.json",
+   "manifest_sha256": "584db572ae4c8b40f247add716b0659bd813b0a6370acf07f8a833a4956f89a1",
+   "rows": 14565,
+   "bytes": 2487699,
+   "files": 5,
+   "licence": "ODbL-1.0"
+  },
+  {
+   "name": "repd",
+   "manifest": "repd/manifest.json",
+   "manifest_sha256": "7f56aa2521f22bb1ca61cbd6868d850256bc12dd84ff392b4fee8476785abf03",
+   "rows": 11329,
+   "bytes": 1606279,
+   "files": 76,
+   "licence": "OGL-UK-3.0"
+  },
+  {
+   "name": "places",
+   "manifest": "places/manifest.json",
+   "manifest_sha256": "9f03577aeed6c9b00d22c34ba67471278a11b9b74be19407d744ebae499724b4",
+   "rows": 10702,
+   "bytes": 368364,
+   "files": 5,
+   "licence": "ODbL-1.0"
+  }
+ ],
+ "bytes": 4777951
+}
