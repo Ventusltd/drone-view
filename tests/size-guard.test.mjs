@@ -43,3 +43,13 @@ test('an area over its line is refused, and code is the default area', () => {
     assert.equal(r.use['Code (shell + cartridges)'] >= 1000, true);
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
+
+test('LiDAR products under lidar/ count to the LiDAR line, not to code', () => {
+  const d = tree({ 'lidar/terrain/TR06/202612070000-run/14/1/1.png': 60 * 1000000 / 2, 'lidar/README.md': 100 });
+  try {
+    const r = guard(d);
+    assert.equal(r.ok, true, r.red.join('; '));
+    assert.ok(r.use['LiDAR (derived height tiles, pmtiles, hillshade)'] >= 30 * 1000000);
+    assert.ok(r.use['Code (shell + cartridges)'] < 1000000);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});

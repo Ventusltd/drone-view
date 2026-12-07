@@ -44,6 +44,9 @@ The builder uses one engine, pinned, on one thread, with rows in a total order. 
 ## Query
 `src/search/search-plane.mjs`: `loadManifests` reads `current.json` and refuses to open a dataset manifest whose SHA-256 differs from the index. `createSearchPlane({ query, manifests })` then gives four calls: `findByName`, `findByPostcode`, `nearestByVoltage` and `projectsInBox`. `openDuckDBWasm` starts one DuckDB-WASM per page, using the GridAtlas broker pattern under its own key, `__DRONE_VIEW_DUCKDB__`. Anything a person types reaches DuckDB only as a bound parameter.
 
+## The search page
+`search/index.html` with `search/search-page.mjs` is a small, phone-first page. It searches by name or postcode, finds the nearest substations by voltage, and lists projects in a 5 x 5 km square around a point (`#at=lat,lon`). The engine and the Parquet load on the first search. How the plane is to be served, and how Drone View will call it, is in `docs/SEARCH-PLANE-SERVING.md`; GitHub Pages is the owner's call.
+
 ## Tests
 `npm test` runs three groups:
 - The data and queries, on DuckDB 1.1.3 through @duckdb/node-api: SHA-256, bytes and rows of every file, licences and sources, and the four queries at Cleve Hill, Beauly, Bicker Fen and Thorpe Marsh.

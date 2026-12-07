@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone View search: substations, lines, REPD projects and places</title>
+<style>
+  :root { color-scheme: dark; --bg: #05080a; --fg: #e6edf0; --dim: #9fb0b8; --line: #23313a; --accent: #9cdbff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 4px 0 2px; } h2 { font-size: 16px; margin: 18px 0 6px; color: var(--accent); }
+  p { margin: 6px 0; } .dim { color: var(--dim); font-size: 14px; }
+  form, .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  input, select, button { font: inherit; color: var(--fg); background: #0d151a; border: 1px solid var(--line); border-radius: 8px; min-height: 44px; padding: 8px 10px; }
+  input[type=search] { flex: 1 1 220px; } input.num { width: 9.5em; } button { cursor: pointer; border-color: #3a5563; }
+  ol { margin: 0; padding-left: 20px; } li { margin: 0 0 8px; } li b { display: block; } li span { color: var(--dim); font-size: 14px; }
+  #st { min-height: 1.5em; } footer { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 8px; }
+</style>
+</head>
+<body>
+<main id="dv-search">
+  <h1>Search the grid</h1>
+  <p class="dim">Substations, lines and cables, REPD projects and places, from public data. Illustrative, not live; not a connection study.</p>
+  <form id="f-text" role="search">
+    <label class="dim" for="q" hidden>Name or postcode</label>
+    <input id="q" type="search" placeholder="Name or postcode, e.g. Cleve Hill or ME13 9EE" autocomplete="off" required minlength="2">
+    <button type="submit">Search</button>
+  </form>
+  <div class="row" role="group" aria-label="Near a point">
+    <input id="lat" class="num" inputmode="decimal" placeholder="Latitude" aria-label="Latitude">
+    <input id="lon" class="num" inputmode="decimal" placeholder="Longitude" aria-label="Longitude">
+    <select id="kv" aria-label="Voltage"></select>
+    <button id="b-near" type="button">Nearest substations</button>
+    <button id="b-box" type="button">Projects in a 5 × 5 km square</button>
+  </div>
+  <p id="st" class="dim" aria-live="polite">The search engine loads when you first search.</p>
+  <div id="out"></div>
+  <footer class="dim">
+    <div id="src">Sources: OpenStreetMap contributors (ODbL 1.0) via GridAtlas atlas-v9; the Renewable Energy Planning Database (DESNZ, Open Government Licence v3.0).</div>
+    <p>Distances are straight-line estimates, not routes. Unknown voltage or capacity is said as not stated, never 0.</p>
+  </footer>
+</main>
+<script type="module" src="./search-page.mjs"></script>
+</body>
+</html>
