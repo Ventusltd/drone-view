@@ -56,6 +56,22 @@ class TestImport(unittest.TestCase):
             probs = li.verify(g)
             self.assertTrue(any("SHA-256 differs" in p for p in probs) and any("not in the manifest" in p for p in probs))
 
+    def test_accepts_what_lidar_tr06_publishes(self):
+        """The real tarball (cosmic run 47726047913) also carries probe.json and sources-tr06.json."""
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            t = td / "t.tar.gz"
+            m = {"lidar/index.json": index(GOOD_TILES), "lidar/probe.json": b"{}",
+                 "lidar/sources-tr06.json": b'{"publisher": "Environment Agency", "product": "LIDAR Composite DTM, 1 m"}'}
+            m.update({f"lidar/tr06/{k}.png": b"\x89PNG" + k.encode() for k in GOOD_TILES})
+            tarball(t, m)
+            r = self.run_import(td, t)
+            g = td / r["path"]
+            man = json.loads((g / "manifest.json").read_text())
+            self.assertIn("probe.json", man["files"]); self.assertIn("sources-tr06.json", man["files"])
+            self.assertEqual(man["inputs"][0]["product"], "LIDAR Composite DTM, 1 m")
+            self.assertEqual(li.verify(g), [])
+
     def test_years_from_the_index_never_invented(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)

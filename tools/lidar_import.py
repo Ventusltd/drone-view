@@ -18,7 +18,9 @@ from pathlib import Path
 
 LABEL = "estimated from LiDAR, not a survey"
 SCHEMA = "drone-view.lidar-generation-manifest.v1"
-MEMBER = re.compile(r"^lidar/(index\.json|sources\.json|[a-z0-9]{4}/\d{1,2}/\d{1,7}/\d{1,7}\.(png|webp))$")
+# What cosmic's lidar-tr06 workflow publishes in its tarball (seen in run 47726047913): index.json, probe.json (the
+# encodings it measured), sources-<sq>.json (what it downloaded, with SHA-256) and the tiles.
+MEMBER = re.compile(r"^lidar/(index\.json|probe\.json|sources(-[a-z0-9]{4})?\.json|[a-z0-9]{4}/\d{1,2}/\d{1,7}/\d{1,7}\.(png|webp))$")
 FILE_MAX = 50 * 1024 * 1024
 
 
@@ -73,7 +75,8 @@ def import_square(tarball: Path, square: str, source_repo: str, release: str, ru
     got = {re.sub(r"^[a-z0-9]{4}/", "", k).rsplit(".", 1)[0] for k in files if k.count("/") == 3}
     if listed and listed != got:
         raise SystemExit(f"refused: tiles in the tarball ({len(got)}) differ from index.json ({len(listed)})")
-    src = json.loads(files["sources.json"]) if "sources.json" in files else {}
+    sname = "sources.json" if "sources.json" in files else f"sources-{sq.lower()}.json"
+    src = json.loads(files[sname]) if sname in files else {}
     years = sorted({int(y) for y in (s0.get("survey_years") or []) if str(y).isdigit()})
     manifest = {
         "schema": SCHEMA, "label": LABEL, "product": "terrain", "generation": gen, "square": sq,
