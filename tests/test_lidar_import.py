@@ -154,17 +154,52 @@ class TestSubstations(unittest.TestCase):
             self.assertEqual(m["product"], "substations")
             self.assertIn("not been verified", m["survey"]["as_built_check"])
             self.assertEqual(sorted(i["licence"] for i in m["inputs"]), ["ODbL-1.0", "OGL-3.0"])
-            self.assertIn("cleve-hill/mesh.glb", m["files"])
             self.assertEqual(li.verify(g), [])
 
-    def test_no_mesh(self):
+    def test_meshes_left_out_by_default_and_named_where_they_live(self):
+        import hashlib
         with tempfile.TemporaryDirectory() as td:
             td = Path(td); src = td / "src"; out = td / "out"; out.mkdir()
             sub_generation(src)
-            r = li.import_substations(src, "202612070303-47738562099", "x", "main", out, with_mesh=False)
-            m = json.loads((out / r["path"] / "manifest.json").read_text())
+            commit = "a" * 40
+            r = li.import_substations(src, "202612070303-47738562099", "Ventusltd/data-grid-gb", "main", out, source_commit=commit)
+            g = out / r["path"]
+            m = json.loads((g / "manifest.json").read_text())
             self.assertFalse(any(k.endswith("mesh.glb") for k in m["files"]))
+            self.assertFalse(any(p.name == "mesh.glb" for p in g.rglob("*")))
+            self.assertTrue(m["meshes"].startswith("left out"))
+            mesh = b"glTF" + b"\0" * 100
+            self.assertEqual(m["omitted"], [
+                {"path": f"{s}/mesh.glb", "bytes": len(mesh), "sha256": hashlib.sha256(mesh).hexdigest(),
+                 "lives_in": {"repo": "Ventusltd/data-grid-gb", "commit": commit, "ref": "main",
+                              "path": f"lidar-substations/202612070303-47738562099/{s}/mesh.glb"}} for s in ("cleve-hill", "thorpe-marsh")])
+            self.assertEqual(m["source"]["commit"], commit)
+            self.assertEqual((r["omitted"], r["omitted_bytes"]), (2, 2 * len(mesh)))
+            self.assertEqual(li.verify(g), [])
+
+    def test_with_mesh_copies_them(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td); src = td / "src"; out = td / "out"; out.mkdir()
+            sub_generation(src)
+            r = li.import_substations(src, "202612070303-47738562099", "x", "main", out, with_mesh=True)
+            m = json.loads((out / r["path"] / "manifest.json").read_text())
+            self.assertIn("cleve-hill/mesh.glb", m["files"])
+            self.assertEqual(m["omitted"], [])
             self.assertEqual(li.verify(out / r["path"]), [])
+
+    def test_cli_flags(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td); src = td / "src"; out = td / "out"; out.mkdir()
+            sub_generation(src)
+            base = ["substations", "--src-root", str(src), "--generation", "202612070303-47738562099", "--root", str(out)]
+            with self.assertRaises(SystemExit):
+                li.main(base + ["--with-mesh", "--no-mesh"])
+            with self.assertRaises(SystemExit):
+                li.main(base + ["--source-commit", "main"])
+            self.assertFalse((out / "lidar").exists())
+            self.assertEqual(li.main(base + ["--no-mesh", "--source-commit", "b" * 40]), 0)
+            m = json.loads((out / "lidar" / "substations" / "202612070303-47738562099" / "manifest.json").read_text())
+            self.assertEqual(len(m["omitted"]), 2)
 
     def test_refuses_tampered_or_unexpected_files_and_writes_nothing(self):
         for kw in ({"tamper": True}, {"extra": "notes.txt"}, {"extra": "points.laz"}):

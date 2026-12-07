@@ -3,6 +3,9 @@
 #   import - by hand (Actions tab): downloads a public Release asset (cosmic's lidar-tr06 by default), imports it with
 #            tools/lidar_import.py (refuses unexpected members, checks budgets, writes the manifest), verifies the
 #            folder, and pushes branch lidar/import-<square>-<run> for a reviewed pull request. Never main.
+#            product=substations leaves each mesh.glb in data-grid-gb (coordinator's ruling, 7 Dec 2026): the manifest names
+#            every file left out with its SHA-256 and where it lives (repository, commit, path); its branch is
+#            lidar/import-substations-<generation>-<run>, so a re-cut never meets an earlier import branch.
 name: lidar-import
 
 on:
@@ -92,12 +95,14 @@ jobs:
         if: env.PRODUCT == 'substations'
         run: |
           set -euo pipefail
-          out=$(python tools/lidar_import.py substations --src-root "$RUNNER_TEMP/dg" --generation "$GENERATION" --ref "$REF")
+          src_commit=$(git -C "$RUNNER_TEMP/dg" rev-parse HEAD)
+          out=$(python tools/lidar_import.py substations --src-root "$RUNNER_TEMP/dg" --generation "$GENERATION" --ref "$REF" \
+                --source-commit "$src_commit")
           echo "$out"
           path=$(python -c 'import json,sys; print(json.loads(sys.argv[1])["path"])' "$out")
           python tools/lidar_import.py verify "$path"
           echo "IMPORT_PATH=$path" >> "$GITHUB_ENV"
-          echo "BRANCH_TAG=substations-${GENERATION}" >> "$GITHUB_ENV"
+          echo "BRANCH_TAG=substations-${GENERATION}-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
           { echo "## LiDAR import (substations)"; echo; echo '```'; echo "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Download the Release asset (public)
         if: env.PRODUCT == 'terrain'
