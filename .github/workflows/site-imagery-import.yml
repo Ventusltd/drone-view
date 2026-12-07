@@ -1,0 +1,125 @@
+# Import one data-grid-gb site-imagery generation into imagery/sites/<generation>/ (imagery/README.md, step 2).
+#   test   - every pull request or push touching the importer: offline unit tests on a synthetic artifact.
+#   import - by hand (Actions tab, or the API): reads the named data-grid-gb run (a successful site-imagery run), downloads
+#            its public artifact site-imagery-<run>, checks the zip against the digest GitHub records, imports it with
+#            tools/site_imagery_import.py (refuses unexpected members and anything that does not verify, checks budgets,
+#            writes import.json), verifies the folder, runs the size guard, and pushes branch imagery/import-sites-<run>
+#            for a reviewed pull request. Never main; imagery/current.json is not changed. No secret is used.
+name: site-imagery-import
+
+on:
+  pull_request:
+    paths: ['tools/site_imagery_import.py', 'tests/test_site_imagery_import.py', '.github/workflows/site-imagery-import.yml']
+  push:
+    paths: ['tools/site_imagery_import.py', 'tests/test_site_imagery_import.py', '.github/workflows/site-imagery-import.yml']
+  workflow_dispatch:
+    inputs:
+      run:
+        description: 'the data-grid-gb site-imagery run whose artifact site-imagery-<run> is imported'
+        default: '47741748570'
+      source_repo:
+        description: 'public repository that ran site-imagery'
+        default: 'Ventusltd/data-grid-gb'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+
+  import:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write      # only to push the import branch; main changes only through a reviewed pull request
+      actions: read
+    env:
+      RUN: ${{ github.event.inputs.run }}
+      SOURCE_REPO: ${{ github.event.inputs.source_repo }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v4
+        with:
+          node-version: '22'
+      - name: Check the inputs
+        run: |
+          echo "$RUN" | grep -Eq '^[0-9]{1,20}$' || { echo "::error::run must be a number"; exit 1; }
+          echo "$SOURCE_REPO" | grep -Eq '^Ventusltd/[A-Za-z0-9._-]+$' || { echo "::error::source must be a Ventusltd repository"; exit 1; }
+      - name: Offline tests first
+        run: python -m unittest discover -s tests
+      - name: Read the run and its artifact (must be a successful site-imagery run with an unexpired artifact)
+        run: |
+          set -euo pipefail
+          gh api "repos/$SOURCE_REPO/actions/runs/$RUN" > "$RUNNER_TEMP/run.json"
+          python - "$RUNNER_TEMP/run.json" <<'EOF'
+          import json, sys
+          r = json.load(open(sys.argv[1]))
+          want = {"path": ".github/workflows/site-imagery.yml", "status": "completed", "conclusion": "success"}
+          bad = {k: r.get(k) for k, v in want.items() if r.get(k) != v}
+          print("run %s: %s on %s at %s, %s" % (r.get("id"), r.get("name"), r.get("head_branch"), r.get("head_sha"), r.get("conclusion")))
+          if bad:
+              sys.exit("::error::not a successful site-imagery run: %s" % bad)
+          EOF
+          gh api "repos/$SOURCE_REPO/actions/runs/$RUN/artifacts" > "$RUNNER_TEMP/artifacts.json"
+          python - "$RUNNER_TEMP/artifacts.json" "site-imagery-$RUN" >> "$GITHUB_ENV" <<'EOF'
+          import json, sys
+          arts = [a for a in json.load(open(sys.argv[1]))["artifacts"] if a["name"] == sys.argv[2]]
+          if len(arts) != 1 or arts[0]["expired"]:
+              sys.exit("::error::artifact %s: %d found, expired %s" % (sys.argv[2], len(arts), [a["expired"] for a in arts]))
+          a = arts[0]
+          print("ARTIFACT_ID=%d" % a["id"]); print("ARTIFACT_NAME=%s" % a["name"]); print("ARTIFACT_DIGEST=%s" % (a.get("digest") or ""))
+          EOF
+          echo "HEAD_SHA=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["head_sha"])' "$RUNNER_TEMP/run.json")" >> "$GITHUB_ENV"
+      - name: Download the artifact zip (public repository; this repository's own token, read only there)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/art"
+          gh api "repos/$SOURCE_REPO/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/art/$ARTIFACT_NAME.zip"
+          ls -l "$RUNNER_TEMP/art"; sha256sum "$RUNNER_TEMP/art/$ARTIFACT_NAME.zip"; echo "recorded digest: $ARTIFACT_DIGEST"
+      - name: Import, verify, and check the budget
+        run: |
+          set -euo pipefail
+          out=$(python tools/site_imagery_import.py import --zip "$RUNNER_TEMP/art/$ARTIFACT_NAME.zip" --run "$RUN" \
+                --source-repo "$SOURCE_REPO" --head-sha "$HEAD_SHA" --artifact-id "$ARTIFACT_ID" \
+                --artifact-name "$ARTIFACT_NAME" ${ARTIFACT_DIGEST:+--artifact-digest "$ARTIFACT_DIGEST"})
+          echo "$out"
+          path=$(python -c 'import json,sys; print(json.loads(sys.argv[1])["path"])' "$out")
+          python tools/site_imagery_import.py verify "$path"
+          git add -- "$path"
+          node tools/size-guard.mjs .
+          echo "IMPORT_PATH=$path" >> "$GITHUB_ENV"
+          { echo "## Site imagery import"; echo; echo '```'; echo "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python - "$path/import.json" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json, sys
+          m = json.load(open(sys.argv[1]))
+          for s in m["sites"]:
+              print("\n### %s (REPD %s), %d files, %d bytes\n" % (s["id"], s["repd_ref"], s["files"], s["bytes"]))
+              print("| kind | state | date | newer than basemap | credit |\n|---|---|---|---|---|")
+              for v in s["views"]:
+                  print("| %s | %s | %s | %s | %s |" % (v["kind"], v["state"], v.get("date") or "-", v.get("newer_than_basemap"), v.get("credit") or "-"))
+          EOF
+      - name: Push branch imagery/import-sites-<run> for review (never main)
+        run: |
+          set -euo pipefail
+          branch="imagery/import-sites-${RUN}"
+          git checkout -b "$branch"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "imagery: import ${IMPORT_PATH} from ${SOURCE_REPO} run ${RUN} (dated satellite and flood views; not live)"
+          git push origin "HEAD:refs/heads/${branch}"
+          echo "Branch ${branch} pushed: open a pull request to store it; imagery/current.json is not changed." >> "$GITHUB_STEP_SUMMARY"

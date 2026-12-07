@@ -6,6 +6,7 @@
     "Search plane (Parquet for DuckDB-WASM)": { "paths": ["data/search/"] },
     "Drawing tiles (lines, pylons)": { "paths": ["data/tiles/"] },
     "LiDAR (derived height tiles, pmtiles, hillshade)": { "paths": ["lidar/", "data/lidar/"] },
+    "Site imagery (dated Sentinel-2 and Sentinel-1 views, EA flood zones)": { "paths": ["imagery/"] },
     "Headroom": { "paths": [] }
   }
 }
