@@ -1,0 +1,1145 @@
+{
+ "files": {
+  "index.json": {
+   "bytes": 11306,
+   "sha256": "18a9fb14e32a156eede3fd3877dac83ac91642b2788db92f8813413ade857c29"
+  },
+  "repd-6502/flood/flood-snapshot.json": {
+   "bytes": 1181,
+   "sha256": "f84a87b2afaed970924100ea27ad8b6971c6fe4e7fee08c0b40c6dd4f3fcb514"
+  },
+  "repd-6502/flood/flood-zones.geojson": {
+   "bytes": 1230492,
+   "sha256": "96ccb79792793e961c40cacd61e35c995657483d9938dfc109482fffb3a24064"
+  },
+  "repd-6502/manifest.json": {
+   "bytes": 84634,
+   "sha256": "46e6216c538e771e5f620211438ad4e23427d7ab52a8edfdeecff25b7fd69bfd"
+  },
+  "repd-6502/s1/radar-20261206.png": {
+   "bytes": 258972,
+   "sha256": "52ea1f71afed67f568a76a1fa917bd2d709d820fa5b2161b2134d8cf1e55a226"
+  },
+  "repd-6502/s1/water-estimate-20261206.png": {
+   "bytes": 11897,
+   "sha256": "af118a369a8940e1ac385af0e31ec7caa9ec7f0916852e927ff519fd6e4651e1"
+  },
+  "repd-6502/s2/change-20251123-20261123.png": {
+   "bytes": 170852,
+   "sha256": "3dd57ecba7b1f7385288507a61a72d36168c167b1cd01c7b39ea34cbbb30bb49"
+  },
+  "repd-6502/s2/s2-20251123.png": {
+   "bytes": 453573,
+   "sha256": "68a71a041b862d6c9d56db8024a129ed482cebba3ecc9aec31512934fab08788"
+  },
+  "repd-6502/s2/s2-20260709.png": {
+   "bytes": 430099,
+   "sha256": "7cc83512b108be6e4cf351bb74a4e8d493de45e5f1c8db887f6d9d13a2e5943a"
+  },
+  "repd-6502/s2/s2-20260825.png": {
+   "bytes": 426629,
+   "sha256": "4ddc891a94d444176b3093fcffea96554d0d4d3b973c9d0b0cb6415e81b010bf"
+  },
+  "repd-6502/s2/s2-20261123.png": {
+   "bytes": 462757,
+   "sha256": "169f3b87f4d517be9da674beca1361fcdea8cec001fa66f5fddb6c8171628dfc"
+  },
+  "repd-6502/tiles/s2-20251123/11/1028/682.png": {
+   "bytes": 932,
+   "sha256": "aeae1ab7766d70eae8379594dfd83c6ef983013116d74ed74527defea8c289e3"
+  },
+  "repd-6502/tiles/s2-20251123/11/1029/682.png": {
+   "bytes": 24730,
+   "sha256": "66e2638166e32a5a92f7a6d2d38cb660e43a1b4766027163a3a76a28af51188e"
+  },
+  "repd-6502/tiles/s2-20251123/12/2057/1364.png": {
+   "bytes": 462,
+   "sha256": "ca6164240c10e75cde98a5f50b9c0aa772d6378593366995d2b3d27b9a828b08"
+  },
+  "repd-6502/tiles/s2-20251123/12/2057/1365.png": {
+   "bytes": 2149,
+   "sha256": "cbf4d1688626cee76ff2ddbf66c51ab4ed2437f636cfb8a8ab59bd63649b377a"
+  },
+  "repd-6502/tiles/s2-20251123/12/2058/1364.png": {
+   "bytes": 29075,
+   "sha256": "b7beecd71939a54134326836d370241d57eeb0ca0a80f0172231ec5196d8f4b3"
+  },
+  "repd-6502/tiles/s2-20251123/12/2058/1365.png": {
+   "bytes": 57715,
+   "sha256": "977764454fc8aeee23fc43b81bd8e9f46c4bafe9f3b84b8b62e10c692471e287"
+  },
+  "repd-6502/tiles/s2-20251123/13/4115/2729.png": {
+   "bytes": 772,
+   "sha256": "30cd037a86371af488f835b37e1c34bd2173c18ab046a9af0c0b75d07239dd61"
+  },
+  "repd-6502/tiles/s2-20251123/13/4115/2730.png": {
+   "bytes": 6104,
+   "sha256": "572d84b7ae1d798ab28bad255e7799a1def90875b02969768db0a3819ecd1893"
+  },
+  "repd-6502/tiles/s2-20251123/13/4116/2729.png": {
+   "bytes": 63778,
+   "sha256": "668cb0585bde01216d6173c694d75b678dc99e534d22d35f1091d664b4a7988c"
+  },
+  "repd-6502/tiles/s2-20251123/13/4116/2730.png": {
+   "bytes": 125551,
+   "sha256": "2c31523d5a3d3a220c5eb59dc3fb1da157deafddea2a7859d501f48536ce63f4"
+  },
+  "repd-6502/tiles/s2-20251123/13/4116/2731.png": {
+   "bytes": 2059,
+   "sha256": "7558617b493db7ef0773c0aec74e6f71a95546fd1fcef84e4741484b2e7660c8"
+  },
+  "repd-6502/tiles/s2-20251123/13/4117/2729.png": {
+   "bytes": 36198,
+   "sha256": "59bc7a6b75d5f40adadfe46f663c382b32b27b2e022e104e1295dfb77fb83365"
+  },
+  "repd-6502/tiles/s2-20251123/13/4117/2730.png": {
+   "bytes": 74893,
+   "sha256": "574782fd6a1e363fcbc5b6a306bc64d28d5253135c2e18ab4202dd8743da1924"
+  },
+  "repd-6502/tiles/s2-20251123/13/4117/2731.png": {
+   "bytes": 3689,
+   "sha256": "afd43c2bc1fe491e3fcaa5dcd46d27ad44062ba97c19e84d5ca31c31ceaa2873"
+  },
+  "repd-6502/tiles/s2-20251123/14/8231/5459.png": {
+   "bytes": 1588,
+   "sha256": "37a9a1bfaf77f771e4e7c935991a0ee2c5aba51b10a656fc76422a0dea50c11b"
+  },
+  "repd-6502/tiles/s2-20251123/14/8231/5460.png": {
+   "bytes": 5969,
+   "sha256": "aa1bc5cd980e29e08aa4b4256bfc7b065d72c5376cc76e63c64455732538e376"
+  },
+  "repd-6502/tiles/s2-20251123/14/8231/5461.png": {
+   "bytes": 12318,
+   "sha256": "c8310c6594dcaa12fbbc918ba538bbb95292478b125670917b393ef7d2e21604"
+  },
+  "repd-6502/tiles/s2-20251123/14/8232/5458.png": {
+   "bytes": 22246,
+   "sha256": "d57f11fd6529c8d3882e9c126ac9c13098280dc7e7f7b9a051d11908f67137a3"
+  },
+  "repd-6502/tiles/s2-20251123/14/8232/5459.png": {
+   "bytes": 77754,
+   "sha256": "1a2a33960156be71092812a6b0aff4a267c1ebcfd1910e0620f11b1b8faaaf20"
+  },
+  "repd-6502/tiles/s2-20251123/14/8232/5460.png": {
+   "bytes": 91552,
+   "sha256": "ff5e63561e1c798a186ec4db167e5beea0d9b071f836a499d6e9ce60bbe1dbc8"
+  },
+  "repd-6502/tiles/s2-20251123/14/8232/5461.png": {
+   "bytes": 114124,
+   "sha256": "a84d6dfe579db812424f764a9ce662b6cbb80d2b08cce9b78e4a4f8d6642db46"
+  },
+  "repd-6502/tiles/s2-20251123/14/8232/5462.png": {
+   "bytes": 964,
+   "sha256": "18bade61a6511fd0aaa29f2ceeddc8297ce130e7ff5c0ae40384bc6a2909249d"
+  },
+  "repd-6502/tiles/s2-20251123/14/8233/5458.png": {
+   "bytes": 21912,
+   "sha256": "7ec13e2bdf8720a3d53f89a13615da5edf4cc79d6df257b0141377b671c18ab5"
+  },
+  "repd-6502/tiles/s2-20251123/14/8233/5459.png": {
+   "bytes": 69181,
+   "sha256": "ba10bf3aa440fba4a6546ff9011c5a9021447e4dc009b513783cb1ffbdb28e54"
+  },
+  "repd-6502/tiles/s2-20251123/14/8233/5460.png": {
+   "bytes": 85941,
+   "sha256": "6bc56c0a7d194f1b41f29c221fe2ce1aec899d5b34b41de6e9df7ee2b9143a34"
+  },
+  "repd-6502/tiles/s2-20251123/14/8233/5461.png": {
+   "bytes": 95606,
+   "sha256": "d65930241002dd0c614c2bbfa719666259e0b6ca0a184af001fa83b271d88ad9"
+  },
+  "repd-6502/tiles/s2-20251123/14/8233/5462.png": {
+   "bytes": 4718,
+   "sha256": "95a2e0130eab19146ffc0d5f174ccaf378b18d16a0dfdd1ab6635c147b635145"
+  },
+  "repd-6502/tiles/s2-20251123/14/8234/5458.png": {
+   "bytes": 13423,
+   "sha256": "4b85e488ba5bd159af14945ca65815821d4a1164d3f3a03e67ea3b1e28ee88af"
+  },
+  "repd-6502/tiles/s2-20251123/14/8234/5459.png": {
+   "bytes": 64402,
+   "sha256": "460bd411adca43784e33a11535da1a473bb20d783cd6f68df42f825f87100f71"
+  },
+  "repd-6502/tiles/s2-20251123/14/8234/5460.png": {
+   "bytes": 87262,
+   "sha256": "27bcb948373d59e845eca3944fbc468e79c7d9edd8eb8d0f4168e52f9222356e"
+  },
+  "repd-6502/tiles/s2-20251123/14/8234/5461.png": {
+   "bytes": 93705,
+   "sha256": "4c94c442d1c69689e7979cad82f93a3c1417ee60f4155be5d8322e5c23a5855a"
+  },
+  "repd-6502/tiles/s2-20251123/14/8234/5462.png": {
+   "bytes": 8294,
+   "sha256": "456824ed02b7c116966e6b5a119d2a0db7cd8a4045a81d604bcdd397b8aa13b0"
+  },
+  "repd-6502/tiles/s2-20251123/14/8235/5458.png": {
+   "bytes": 4270,
+   "sha256": "7875415494b5c5e3256c7fdf779b0960c155578aa92a69686d2f143fcd29b778"
+  },
+  "repd-6502/tiles/s2-20251123/14/8235/5459.png": {
+   "bytes": 21056,
+   "sha256": "ae2b9e03ece463c75292f81811fe67cf52487010e989079b44479429d58f34c0"
+  },
+  "repd-6502/tiles/s2-20251123/14/8235/5460.png": {
+   "bytes": 23803,
+   "sha256": "51e9bf4ff18225acaa1ab87a08f9c77521c293047cda04568563e44a1f3d48cc"
+  },
+  "repd-6502/tiles/s2-20251123/14/8235/5461.png": {
+   "bytes": 20256,
+   "sha256": "c0e01ed2952377c99e9dc40995fff0370dbf2f5338be1bc91c1a550ccbe9f3bf"
+  },
+  "repd-6502/tiles/s2-20251123/14/8235/5462.png": {
+   "bytes": 2149,
+   "sha256": "9671a6d3287379e00c2f955c4b34c5e0f737d29b12d686f5cab287ef93469d62"
+  },
+  "repd-6502/tiles/s2-20261123/11/1028/682.png": {
+   "bytes": 947,
+   "sha256": "6d49b2a4487d6adb5242440114677357e319976d28d8588536d236dc654b588b"
+  },
+  "repd-6502/tiles/s2-20261123/11/1029/682.png": {
+   "bytes": 23901,
+   "sha256": "519f8692e4a98cd7466b09b1e2058c2eaf8657b85b18beb1094d1a3e858fd8f0"
+  },
+  "repd-6502/tiles/s2-20261123/12/2057/1364.png": {
+   "bytes": 476,
+   "sha256": "1da92ab4e2de1b4beaf0f2f0da0dd67d64218be7f042dbd8b3d792214ab19080"
+  },
+  "repd-6502/tiles/s2-20261123/12/2057/1365.png": {
+   "bytes": 2199,
+   "sha256": "c50a8739c0fb17cf95fc12e75cad608eba899ba49e70a8ab050341eea860ef1e"
+  },
+  "repd-6502/tiles/s2-20261123/12/2058/1364.png": {
+   "bytes": 26740,
+   "sha256": "0c7a5af72096de825bdecd413e8d59ae49f5273b6e7f55f32172447a6dad646e"
+  },
+  "repd-6502/tiles/s2-20261123/12/2058/1365.png": {
+   "bytes": 59466,
+   "sha256": "ec5a75fd2acb25e1ab157e018196c4b7cedee3d4f43ef348a6fb3a876afbce7b"
+  },
+  "repd-6502/tiles/s2-20261123/13/4115/2729.png": {
+   "bytes": 807,
+   "sha256": "6c536ae68482d2e072d80c950ff2e11898b8000d49c13744b28fc20376433429"
+  },
+  "repd-6502/tiles/s2-20261123/13/4115/2730.png": {
+   "bytes": 6239,
+   "sha256": "b95a2824be660b3bed2e1d579aba1e4f2c1f9ce49138dc70156e96a1f0b4d234"
+  },
+  "repd-6502/tiles/s2-20261123/13/4116/2729.png": {
+   "bytes": 62086,
+   "sha256": "c29ee769ad72196f20068a549c08257c6aa95a7af8119e5c72f756f4eacb42f8"
+  },
+  "repd-6502/tiles/s2-20261123/13/4116/2730.png": {
+   "bytes": 127468,
+   "sha256": "ad22548467eac8a25363c8c2a53aeb4416d182c54c14421632b7c9a1db871d61"
+  },
+  "repd-6502/tiles/s2-20261123/13/4116/2731.png": {
+   "bytes": 2049,
+   "sha256": "2a9f8b8b81ca1662ccf1c23ec1cb33e7e8c0a98010b4a5ffb8871401cbdacbfb"
+  },
+  "repd-6502/tiles/s2-20261123/13/4117/2729.png": {
+   "bytes": 35050,
+   "sha256": "238b73c107d41cc7da9c07258e12b3a4077e4169ea652926dd4ed710c5b224e8"
+  },
+  "repd-6502/tiles/s2-20261123/13/4117/2730.png": {
+   "bytes": 80592,
+   "sha256": "e78928f010eb685ca0379040649ad1846af9d72f113b32b33efa34252dae97c7"
+  },
+  "repd-6502/tiles/s2-20261123/13/4117/2731.png": {
+   "bytes": 4250,
+   "sha256": "1475aaab9e33ce5b18e4786208219a9431479ba3dad28c7675efa5fd3e6153c4"
+  },
+  "repd-6502/tiles/s2-20261123/14/8231/5459.png": {
+   "bytes": 1642,
+   "sha256": "b8e5b88cdc7ae3f671887495a63055248882919dcc5e8a1cc849eef9b84b4c8f"
+  },
+  "repd-6502/tiles/s2-20261123/14/8231/5460.png": {
+   "bytes": 6275,
+   "sha256": "51c206bcc7544bdba4873e9b8e8790ebe64d043537757dbd63eca9e0d7f80420"
+  },
+  "repd-6502/tiles/s2-20261123/14/8231/5461.png": {
+   "bytes": 12578,
+   "sha256": "39cd9a06384cc4fb3ea3f305d28d6c21a26d49d793812f5fa5cc7b4bf801111a"
+  },
+  "repd-6502/tiles/s2-20261123/14/8232/5458.png": {
+   "bytes": 24908,
+   "sha256": "aa5c314739026a1e34cafa24d598ebf6d030e78134f6748df02adca346a0fd91"
+  },
+  "repd-6502/tiles/s2-20261123/14/8232/5459.png": {
+   "bytes": 75630,
+   "sha256": "21d06228c6358e5cd7c793f3a0c0e3336c96f0d0211060fbbebbb4c4ee01b46b"
+  },
+  "repd-6502/tiles/s2-20261123/14/8232/5460.png": {
+   "bytes": 92634,
+   "sha256": "3f547d8e273e2296c860eed2b7264c05f2857ab26ba86c9cdf0a4fef46c1c9bd"
+  },
+  "repd-6502/tiles/s2-20261123/14/8232/5461.png": {
+   "bytes": 120264,
+   "sha256": "fa06ba01e6dee7da41aac911c5396858979d7b316d80607f02eaeefa90c40bc4"
+  },
+  "repd-6502/tiles/s2-20261123/14/8232/5462.png": {
+   "bytes": 1030,
+   "sha256": "d6715d7cd949cc6f1cbf8769a025335a111edaf042c729a89d852bca4badb4a3"
+  },
+  "repd-6502/tiles/s2-20261123/14/8233/5458.png": {
+   "bytes": 22440,
+   "sha256": "cd7322535a9137538d3c5489ed662f91323a02e63d262f9696be7d06e7b130c6"
+  },
+  "repd-6502/tiles/s2-20261123/14/8233/5459.png": {
+   "bytes": 64455,
+   "sha256": "2e2c06a0fb0faeb3a8e2b50ed0870f5848a6ad9c9923767befea9a8621bad716"
+  },
+  "repd-6502/tiles/s2-20261123/14/8233/5460.png": {
+   "bytes": 84053,
+   "sha256": "ff53bbb5e501157c27fe25d2c78f06967b00c5763a8cdebe0e32c90c4f1011fd"
+  },
+  "repd-6502/tiles/s2-20261123/14/8233/5461.png": {
+   "bytes": 97706,
+   "sha256": "5d6a7ff5c21f499ca3aad6b3054c46960cc14b653ac1d2bf1ad6887414ac1192"
+  },
+  "repd-6502/tiles/s2-20261123/14/8233/5462.png": {
+   "bytes": 4675,
+   "sha256": "30872697ec68625d394d663cb11010dec3c4c616100ecff76823cdcb06b78642"
+  },
+  "repd-6502/tiles/s2-20261123/14/8234/5458.png": {
+   "bytes": 13277,
+   "sha256": "4e3d527684186d39eff35989d3fa41ade19d45adad3ecf0df4b56660cdafb3ff"
+  },
+  "repd-6502/tiles/s2-20261123/14/8234/5459.png": {
+   "bytes": 61884,
+   "sha256": "09fd489467f69703aec5adbb06eb693e0f9f99be910e2b01721b8d5b76572f69"
+  },
+  "repd-6502/tiles/s2-20261123/14/8234/5460.png": {
+   "bytes": 95453,
+   "sha256": "2053bb5397c94caa66d74f5ba3310688e9b070986af2c6c68d9c4f8d8a4f4d07"
+  },
+  "repd-6502/tiles/s2-20261123/14/8234/5461.png": {
+   "bytes": 102995,
+   "sha256": "2d9c58a2754f862e131228f8c74e47a99718157f9514d07df9bd175483ab5a09"
+  },
+  "repd-6502/tiles/s2-20261123/14/8234/5462.png": {
+   "bytes": 9638,
+   "sha256": "ecb69c2eb63435d7174866103a0b860a05cc443dd797f8348ae40ef30e81b82e"
+  },
+  "repd-6502/tiles/s2-20261123/14/8235/5458.png": {
+   "bytes": 4068,
+   "sha256": "6872f00c138adf6007f3cf29a61406d1866302183ed3bf67130d828b7c80f64c"
+  },
+  "repd-6502/tiles/s2-20261123/14/8235/5459.png": {
+   "bytes": 20852,
+   "sha256": "4e8cb6ecfd3862696dcfa15f4ff729d5bb12ecc672312d4c53f681a11ba53e78"
+  },
+  "repd-6502/tiles/s2-20261123/14/8235/5460.png": {
+   "bytes": 25169,
+   "sha256": "1d01010063e2b2b51325e2573b781098edae78d79cef48f4164b10e252219642"
+  },
+  "repd-6502/tiles/s2-20261123/14/8235/5461.png": {
+   "bytes": 22001,
+   "sha256": "9bf2105bd6fde8ff6dfdc476e592022a507183d8f29fb4c44cb352baaad50465"
+  },
+  "repd-6502/tiles/s2-20261123/14/8235/5462.png": {
+   "bytes": 2757,
+   "sha256": "e2a483e7387a2881baa2e9d6a985f4d19508f96725ed535e52f1b1d2c805a995"
+  },
+  "repd-6557/flood/flood-snapshot.json": {
+   "bytes": 839,
+   "sha256": "edf20402660174f829f16a56cccdbb46738ab4f4109be4bf232f76ae3ea8bfeb"
+  },
+  "repd-6557/flood/flood-zones.geojson": {
+   "bytes": 41426,
+   "sha256": "abab35c65e6825153d1deed6a4acc707f276a34cbcf4f19104046333248b88b5"
+  },
+  "repd-6557/manifest.json": {
+   "bytes": 78049,
+   "sha256": "f30372675e7a417f43de09d2202f4749f80bff9216543503404f29c2d9aae96a"
+  },
+  "repd-6557/s1/radar-20261206.png": {
+   "bytes": 254414,
+   "sha256": "060ef71889b8cba5a392a9cedcbcb2ffa47b8134cdc3c5cf26ee717a0b4c80c1"
+  },
+  "repd-6557/s1/water-estimate-20261206.png": {
+   "bytes": 1425,
+   "sha256": "100a9ccb53cec8a4b344e2e070b89972e97a2c8bb8798b47ff022e83c6221794"
+  },
+  "repd-6557/s2/change-20251128-20261203.png": {
+   "bytes": 230490,
+   "sha256": "461f9544fbf39f7d6a6685dbaeeb524c9ca9376ac1be9c0a9c45fad2f08b2857"
+  },
+  "repd-6557/s2/s2-20251128.png": {
+   "bytes": 499465,
+   "sha256": "e232d9a3004c47246d4581a2bf09f3a50806aade8d6a26bc452a70bd07f579a5"
+  },
+  "repd-6557/s2/s2-20260808.png": {
+   "bytes": 487266,
+   "sha256": "32b15e8f27d7bc2f1adf44fb7d1d56813226a8daaada0d2eea78980260aeb5f7"
+  },
+  "repd-6557/s2/s2-20260922.png": {
+   "bytes": 503148,
+   "sha256": "73f4744c5580c278b101f11bac32353ef45d5a44cd1a052b1e37a02bb27d22f5"
+  },
+  "repd-6557/s2/s2-20261203.png": {
+   "bytes": 541305,
+   "sha256": "5c3c75fec039a660cd7f9abf8188091eba7472354fd2bbcdc8062ebaa9c5ecd9"
+  },
+  "repd-6557/tiles/s2-20251128/11/1020/661.png": {
+   "bytes": 28681,
+   "sha256": "56df102523bb4f3bfcab3e9dc82b671e8162d4752d6a7b78809644ec60ba1d9f"
+  },
+  "repd-6557/tiles/s2-20251128/12/2040/1322.png": {
+   "bytes": 5666,
+   "sha256": "87d5c8e97d32b2f88d58a66d1122fd6f5fdf6c2a27a1616a46bf3bae85a922c3"
+  },
+  "repd-6557/tiles/s2-20251128/12/2040/1323.png": {
+   "bytes": 14228,
+   "sha256": "045d8d82e13bf660bac132267636d89be78fa63f5fb298796e2ba5c12a5530cb"
+  },
+  "repd-6557/tiles/s2-20251128/12/2041/1322.png": {
+   "bytes": 24544,
+   "sha256": "0fbc185bc82d88e0fbaf277aa8e43994b29a5d6a60dcec278a3b13056699efaf"
+  },
+  "repd-6557/tiles/s2-20251128/12/2041/1323.png": {
+   "bytes": 63054,
+   "sha256": "f69c0f42445ec1c4d8576a96f05b0359e3847333f04338cc45d7eefcb32fb5b2"
+  },
+  "repd-6557/tiles/s2-20251128/13/4081/2645.png": {
+   "bytes": 18031,
+   "sha256": "4baaea46c9260ecee0843fc12bda601820b4dd6a11f20f87069f3cb0bc72f4e9"
+  },
+  "repd-6557/tiles/s2-20251128/13/4081/2646.png": {
+   "bytes": 40274,
+   "sha256": "5b8ebfeee9a2ebe42e17b1bb24c1ed849af29e245a025d43a084e9e31c36e1cf"
+  },
+  "repd-6557/tiles/s2-20251128/13/4081/2647.png": {
+   "bytes": 9500,
+   "sha256": "9c0abeb1f21d30bbf1ea8b4f140a90e73f131da84e262b65a0a101e78713dc00"
+  },
+  "repd-6557/tiles/s2-20251128/13/4082/2645.png": {
+   "bytes": 58996,
+   "sha256": "03995d9e86b6065e791e4a8943d59bcfb88f7451af0fc2ccf4343b2fb0be116e"
+  },
+  "repd-6557/tiles/s2-20251128/13/4082/2646.png": {
+   "bytes": 121746,
+   "sha256": "974b103632293eb96e6274ddb7bc379458f1a804eaa22b8be2f736c53d425f2d"
+  },
+  "repd-6557/tiles/s2-20251128/13/4082/2647.png": {
+   "bytes": 29483,
+   "sha256": "3d5a9fd745d7a72337f1d62d3e50ce1d780ccb67bd3f67260ba8cb5c2ea56fc4"
+  },
+  "repd-6557/tiles/s2-20251128/13/4083/2645.png": {
+   "bytes": 28153,
+   "sha256": "ea09c215e148c6366a5201f068a36b000514a1483c1c595da8d91b90c7b72e74"
+  },
+  "repd-6557/tiles/s2-20251128/13/4083/2646.png": {
+   "bytes": 56892,
+   "sha256": "f45eaf99eb7bfaded7d86a5927b286dd57c5fcee2e1569c0cc21bc935e1b7195"
+  },
+  "repd-6557/tiles/s2-20251128/13/4083/2647.png": {
+   "bytes": 15601,
+   "sha256": "218675cb4c4cc633e892290b4e3231d610b5ba0d544c5f3de8e60247132dc947"
+  },
+  "repd-6557/tiles/s2-20251128/14/8163/5290.png": {
+   "bytes": 1118,
+   "sha256": "b2b4b8fef766e2812ef062281e4d15cbacb4d1a9fa34d55140cfdae68f1c02c1"
+  },
+  "repd-6557/tiles/s2-20251128/14/8163/5291.png": {
+   "bytes": 53411,
+   "sha256": "297a993a434e03de1aa9217ad105c8a74df42ee4182bedaa1f2112de40b23e4e"
+  },
+  "repd-6557/tiles/s2-20251128/14/8163/5292.png": {
+   "bytes": 61522,
+   "sha256": "5e1a435c9128aeec54f62d55adf8525824b3466d4dbc83fc4e58f297080ee3a7"
+  },
+  "repd-6557/tiles/s2-20251128/14/8163/5293.png": {
+   "bytes": 64117,
+   "sha256": "d412b16e9986fb929f6d8eaef9f3b1066bb06a961164e8e2ee9ed2c583bff93b"
+  },
+  "repd-6557/tiles/s2-20251128/14/8163/5294.png": {
+   "bytes": 27923,
+   "sha256": "ffcbb0dd4612bd8cf1deccea37150bfa178d152bd0967a9483db25a700a42a01"
+  },
+  "repd-6557/tiles/s2-20251128/14/8164/5290.png": {
+   "bytes": 532,
+   "sha256": "6b0181d37716e0790d91478c42a0f3a2bc66e9a920c963bc74650002a58b149c"
+  },
+  "repd-6557/tiles/s2-20251128/14/8164/5291.png": {
+   "bytes": 92326,
+   "sha256": "4c45bbf5339dc37ea31253d27803c3a68e3d367338c8dbdc7feb849f6ba2a467"
+  },
+  "repd-6557/tiles/s2-20251128/14/8164/5292.png": {
+   "bytes": 96883,
+   "sha256": "ad151cd158c46f63615a5038d314d8c3de84b9a88f8bb6554d521043c09fb6a5"
+  },
+  "repd-6557/tiles/s2-20251128/14/8164/5293.png": {
+   "bytes": 100695,
+   "sha256": "831304adbb1156511391f6a0e5b7c1c581ffcf51ce2b8aee7bd10c3d660fb95b"
+  },
+  "repd-6557/tiles/s2-20251128/14/8164/5294.png": {
+   "bytes": 46920,
+   "sha256": "afaafa7dfd695dcf0b95d7dc7611f2abc55bb101771707fc7ffb2e094d3297d7"
+  },
+  "repd-6557/tiles/s2-20251128/14/8165/5291.png": {
+   "bytes": 81540,
+   "sha256": "915dc0dd100246e9cbcc0bda02d875c7a09b5e706631df644ac8b372732d471a"
+  },
+  "repd-6557/tiles/s2-20251128/14/8165/5292.png": {
+   "bytes": 87441,
+   "sha256": "9999fadbe5cd05b0ea8eb8c189620520889cf00d3f9f46780d62a00bce489d23"
+  },
+  "repd-6557/tiles/s2-20251128/14/8165/5293.png": {
+   "bytes": 82971,
+   "sha256": "015d7c7c61eaa9604e7d52eccd10be9a08184402fff1f6b7c7ec5aa64823ae58"
+  },
+  "repd-6557/tiles/s2-20251128/14/8165/5294.png": {
+   "bytes": 40579,
+   "sha256": "c614a688ed5494add4b97ad0a731f137d982898b13e6a99cf5404e1d380eca42"
+  },
+  "repd-6557/tiles/s2-20251128/14/8166/5291.png": {
+   "bytes": 78938,
+   "sha256": "269587f4e6458ccb18847890ee90aa1f1898edc54fb6151a47c7ffec293530a5"
+  },
+  "repd-6557/tiles/s2-20251128/14/8166/5292.png": {
+   "bytes": 78361,
+   "sha256": "29ab03358c199b2c3a402d5d2438f1fcdc2ad383dc55f3e249c89453bfc6cbc8"
+  },
+  "repd-6557/tiles/s2-20251128/14/8166/5293.png": {
+   "bytes": 86127,
+   "sha256": "90c4408bf28dd1f9d397f0bcba4819071a78decefb2547b44f48ec0ef386e3bf"
+  },
+  "repd-6557/tiles/s2-20251128/14/8166/5294.png": {
+   "bytes": 44421,
+   "sha256": "3a8f167a0a5ecc2a344f33ae5fbb746383d841c815a44b192a9f0c32709c9736"
+  },
+  "repd-6557/tiles/s2-20261203/11/1020/661.png": {
+   "bytes": 30358,
+   "sha256": "b8c4b408be0f3be534355e44dcf5e1569895cb5be2c4d54f8529530ecaa660a7"
+  },
+  "repd-6557/tiles/s2-20261203/12/2040/1322.png": {
+   "bytes": 5750,
+   "sha256": "1beb478fd17ebb8ea48a82705118909774da65591da8585e02597db962e0aa5b"
+  },
+  "repd-6557/tiles/s2-20261203/12/2040/1323.png": {
+   "bytes": 14936,
+   "sha256": "eb9d9b8186405ee6263655d04539b1cbae6ea3877ffa87a08c8c6d791705bfa9"
+  },
+  "repd-6557/tiles/s2-20261203/12/2041/1322.png": {
+   "bytes": 26535,
+   "sha256": "3113132e8fc842c93603cc88b15bf458d2aaa5b488625d39c3289bbd89eb795b"
+  },
+  "repd-6557/tiles/s2-20261203/12/2041/1323.png": {
+   "bytes": 68123,
+   "sha256": "12c7ac87d9552ab3824e346ea89a9aae0755151f84c3b300c12205617c954dda"
+  },
+  "repd-6557/tiles/s2-20261203/13/4081/2645.png": {
+   "bytes": 18806,
+   "sha256": "0d32ab291025ed0d495ed0cfa413dc52c4c8bdd279cc7da38f7d200d06ca46c1"
+  },
+  "repd-6557/tiles/s2-20261203/13/4081/2646.png": {
+   "bytes": 42514,
+   "sha256": "ad8eafd193c6af54cb34a1d74443e26dab5bc1e6db5910ba26e6f29b07d70fcd"
+  },
+  "repd-6557/tiles/s2-20261203/13/4081/2647.png": {
+   "bytes": 10060,
+   "sha256": "0b457beea3cf17c8c214eba77a3508b06f482c3065c8eea90f7af02696eda3a4"
+  },
+  "repd-6557/tiles/s2-20261203/13/4082/2645.png": {
+   "bytes": 64697,
+   "sha256": "e2071e65bcc5a2a47a56c359248a15133e9bd34960d8727af59942a76fc8094d"
+  },
+  "repd-6557/tiles/s2-20261203/13/4082/2646.png": {
+   "bytes": 133179,
+   "sha256": "29ef2d60fe56c1e3389cac2b53d260886dc6919d9b9bdb98c32659b043c9f809"
+  },
+  "repd-6557/tiles/s2-20261203/13/4082/2647.png": {
+   "bytes": 31686,
+   "sha256": "c23913c6adf38abe455b9b08856f77c6ff29f6d6c851ef2afc11fed7f5701d77"
+  },
+  "repd-6557/tiles/s2-20261203/13/4083/2645.png": {
+   "bytes": 30463,
+   "sha256": "9041ee3eaa56780d4dacb14a9b2e63d8733c1a181f1d32bf368826a03e3fe292"
+  },
+  "repd-6557/tiles/s2-20261203/13/4083/2646.png": {
+   "bytes": 62147,
+   "sha256": "5cab887a41719b08dd3d22f9821c286b0853a1a9e4e4d8d27fdd368fb2b6efd7"
+  },
+  "repd-6557/tiles/s2-20261203/13/4083/2647.png": {
+   "bytes": 16659,
+   "sha256": "0b745dc881e4a5734c1550bc11df263678b72d7cfcbf4b601770b94ce2b6c18d"
+  },
+  "repd-6557/tiles/s2-20261203/14/8163/5290.png": {
+   "bytes": 1227,
+   "sha256": "aa967999feddc410397cf33a4f7ee2cb2943038f590d59da3d842d96cac19633"
+  },
+  "repd-6557/tiles/s2-20261203/14/8163/5291.png": {
+   "bytes": 57078,
+   "sha256": "b3cd9bc7b3dc08b2e8109712c44b96fd32e929fbd1e2420d92bcd4f73d3354fa"
+  },
+  "repd-6557/tiles/s2-20261203/14/8163/5292.png": {
+   "bytes": 66557,
+   "sha256": "fcd555ea3d21ab8e88b22bbe230d98a2bb9e7153d19d051cb87e87138f3b18c1"
+  },
+  "repd-6557/tiles/s2-20261203/14/8163/5293.png": {
+   "bytes": 68272,
+   "sha256": "3a716beab6f5b2d0bda87c8a4849afdb5ec20ca9b81a13eb45e3fb47b039b20a"
+  },
+  "repd-6557/tiles/s2-20261203/14/8163/5294.png": {
+   "bytes": 30487,
+   "sha256": "0098438d7a0d0c54670a8e9dcf44895db012bd6212abc13855c2e905bacaf990"
+  },
+  "repd-6557/tiles/s2-20261203/14/8164/5290.png": {
+   "bytes": 546,
+   "sha256": "94fb95a5330677a686f5446e4d91d7f23d50c852c9ba45442f1525189db06a73"
+  },
+  "repd-6557/tiles/s2-20261203/14/8164/5291.png": {
+   "bytes": 103996,
+   "sha256": "7106ba01dfa5589a1577250b7a859e6410c1db70b0b147c7361402c258e9badb"
+  },
+  "repd-6557/tiles/s2-20261203/14/8164/5292.png": {
+   "bytes": 106503,
+   "sha256": "624ecb325efab07a3ff39789f85c389f4c5e9d69b4523698f88784bd8442dc84"
+  },
+  "repd-6557/tiles/s2-20261203/14/8164/5293.png": {
+   "bytes": 109611,
+   "sha256": "027467a3f4a4ac2ddc175914a6d1fcf8e5af81ebddb9ee8a8ffb4c2b70206f8e"
+  },
+  "repd-6557/tiles/s2-20261203/14/8164/5294.png": {
+   "bytes": 50779,
+   "sha256": "16986e23ce1480aeab442c65ff9e917f1bd289569510e3eef98547d4630f6388"
+  },
+  "repd-6557/tiles/s2-20261203/14/8165/5291.png": {
+   "bytes": 92310,
+   "sha256": "18aa70d8d2fc353da4320bdbf53c78296e09989183b4f46dc26a9bcc13ab544f"
+  },
+  "repd-6557/tiles/s2-20261203/14/8165/5292.png": {
+   "bytes": 100101,
+   "sha256": "1a2a62de7ba21e084375165eae2f4910fec79d45882736bb631683053da6bc2a"
+  },
+  "repd-6557/tiles/s2-20261203/14/8165/5293.png": {
+   "bytes": 97606,
+   "sha256": "d474c3833a7161375081a4835e0260899304420733eb3ef6d6ca30f64759e3e0"
+  },
+  "repd-6557/tiles/s2-20261203/14/8165/5294.png": {
+   "bytes": 44424,
+   "sha256": "a9a53e13c38a611ed1139dfcb38855301126d3a17011e674456b780436da9c75"
+  },
+  "repd-6557/tiles/s2-20261203/14/8166/5291.png": {
+   "bytes": 89312,
+   "sha256": "a8cc5bd2d215c04fb7aab554427930588a176afca5d85a571de1cc52f59a04e3"
+  },
+  "repd-6557/tiles/s2-20261203/14/8166/5292.png": {
+   "bytes": 89708,
+   "sha256": "841d37dfcd64c9dc3eea5278fed693da03cceebee63eb0dfd07e599886649702"
+  },
+  "repd-6557/tiles/s2-20261203/14/8166/5293.png": {
+   "bytes": 96754,
+   "sha256": "0a9ed5daab56bfccdc7aa5bec7c6f0ecfda22e649515415f373f521bfa488e42"
+  },
+  "repd-6557/tiles/s2-20261203/14/8166/5294.png": {
+   "bytes": 49045,
+   "sha256": "97512dce438f5220cbe7649280c85f896e11fbafa4dfbf6b145db3c5d5ee11d3"
+  },
+  "run-report.json": {
+   "bytes": 3970,
+   "sha256": "b7878c9fb8d01064f226fe386b4a8bc65057e502832349c053f85f8beff1c075"
+  }
+ },
+ "generation": "202612070325-47741748570",
+ "label": "Dated satellite and flood views of a 5 x 5 km box; not live; not a survey",
+ "licences": {
+  "environment_agency": "Open Government Licence v3.0, as each EA service states (recorded per view)",
+  "esri": "no Esri bytes are stored; Wayback and World Imagery views are shown from Esri under its terms",
+  "sentinel": "Contains modified Copernicus Sentinel data <year> (free, full and open); the year is on each view"
+ },
+ "not_live": true,
+ "provenance": {
+  "basemap": "not stored here: Esri World Imagery, shown from Esri at view time",
+  "change": "derived from two measured Sentinel-2 scenes (a simple NDVI difference); not a classification",
+  "flood-snapshot": "EA warnings and river levels as of the run; a snapshot, not live",
+  "flood-zones": "a published planning dataset (Environment Agency Flood Map for Planning), clipped to the box; not an event",
+  "optical": "measured: Copernicus Sentinel-2 L2A surface reflectance (B04, B03, B02), resampled to the box grid at 10 m",
+  "radar": "measured: Copernicus Sentinel-1 radiometrically terrain-corrected backscatter (VV), on the box grid",
+  "radar-water": "an estimate derived from measured radar (VV below -18 dB): water, smooth surfaces and shadow all show dark",
+  "wayback": "not stored here: Esri Wayback, shown from Esri at view time"
+ },
+ "schema": "drone-view.site-imagery-import.v1",
+ "sites": [
+  {
+   "basemap_newest_capture": "2025-03-29",
+   "box_bounds_bng": [
+    600560.0,
+    161500.0,
+    605560.0,
+    166500.0
+   ],
+   "box_bounds_wgs84": [
+    0.8766814375229598,
+    51.315463570477924,
+    0.9512153844756974,
+    51.362148412033655
+   ],
+   "bytes": 6300340,
+   "files": 84,
+   "generated_utc": "2026-12-07T03:23:10Z",
+   "id": "repd-6502",
+   "manifest_sha256": "46e6216c538e771e5f620211438ad4e23427d7ab52a8edfdeecff25b7fd69bfd",
+   "name": "Cleve Hill Solar Project",
+   "repd_ref": "6502",
+   "views": [
+    {
+     "credit": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+     "date": "2025-03-29",
+     "id": "site:repd-6502:basemap",
+     "kind": "basemap",
+     "licence": "Esri terms of use",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri World Imagery, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri World Imagery basemap, captured 29 Mar 2025"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2025-03-29",
+     "id": "site:repd-6502:wayback:22869",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 29 Mar 2025 (Vantor, 0.3 m), published 26 Mar 2026"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2024-08-13",
+     "id": "site:repd-6502:wayback:22252",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 13 Aug 2024 (Vantor, 0.3 m), published 29 Jan 2026"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2024-08-13",
+     "id": "site:repd-6502:wayback:6543",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 13 Aug 2024 (Maxar, 0.3 m), published 27 Mar 2025"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2023-06-10",
+     "id": "site:repd-6502:wayback:60013",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 10 Jun 2023 (Maxar, 0.3 m), published 7 Mar 2024"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2022-10-08",
+     "id": "site:repd-6502:wayback:25982",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 8 Oct 2022 (Maxar, 0.3 m), published 13 Jun 2023"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2021-09-12",
+     "id": "site:repd-6502:wayback:45134",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 12 Sep 2021 (Maxar, 0.5 m), published 14 Dec 2022"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2018-05-08",
+     "id": "site:repd-6502:wayback:48376",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 8 May 2018 (Maxar, 0.5 m), published 9 Jun 2021"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2018-05-08",
+     "id": "site:repd-6502:wayback:23001",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 8 May 2018 (DigitalGlobe, 0.3 m), published 8 Jan 2020"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2014-07-04",
+     "id": "site:repd-6502:wayback:15212",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 4 Jul 2014 (DigitalGlobe, 0.5 m), published 4 Oct 2017"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2011-07-03",
+     "id": "site:repd-6502:wayback:6678",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 3 Jul 2011 (Microsoft, 0.3 m), published 7 Dec 2016"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-11-23",
+     "id": "site:repd-6502:s2:2026-11-23",
+     "kind": "optical",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "measured: Copernicus Sentinel-2 L2A surface reflectance (B04, B03, B02), resampled to the box grid at 10 m",
+     "state": "available",
+     "title": "Sentinel-2 true colour, captured 23 Nov 2026 (10 m), newer than the basemap"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2025",
+     "date": "2025-11-23",
+     "id": "site:repd-6502:s2:2025-11-23",
+     "kind": "optical",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "measured: Copernicus Sentinel-2 L2A surface reflectance (B04, B03, B02), resampled to the box grid at 10 m",
+     "state": "available",
+     "title": "Sentinel-2 true colour, captured 23 Nov 2025 (10 m), newer than the basemap"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-08-25",
+     "id": "site:repd-6502:s2:2026-08-25",
+     "kind": "optical",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "measured: Copernicus Sentinel-2 L2A surface reflectance (B04, B03, B02), resampled to the box grid at 10 m",
+     "state": "available",
+     "title": "Sentinel-2 true colour, captured 25 Aug 2026 (10 m), newer than the basemap"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-07-09",
+     "id": "site:repd-6502:s2:2026-07-09",
+     "kind": "optical",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "measured: Copernicus Sentinel-2 L2A surface reflectance (B04, B03, B02), resampled to the box grid at 10 m",
+     "state": "available",
+     "title": "Sentinel-2 true colour, captured 9 Jul 2026 (10 m), newer than the basemap"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2025-2026",
+     "date": "2026-11-23",
+     "id": "site:repd-6502:change:2025-11-23:2026-11-23",
+     "kind": "change",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "derived from two measured Sentinel-2 scenes (a simple NDVI difference); not a classification",
+     "state": "available",
+     "title": "Change in vegetation index, 23 Nov 2025 to 23 Nov 2026 (simple NDVI difference, not a classification)"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-12-06",
+     "id": "site:repd-6502:s1:2026-12-06",
+     "kind": "radar",
+     "licence": "CC-BY-4.0",
+     "newer_than_basemap": null,
+     "provenance": "measured: Copernicus Sentinel-1 radiometrically terrain-corrected backscatter (VV), on the box grid",
+     "state": "available",
+     "title": "Sentinel-1 radar (VV), captured 6 Dec 2026; sees through cloud"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-12-06",
+     "id": "site:repd-6502:s1water:2026-12-06",
+     "kind": "radar-water",
+     "licence": "CC-BY-4.0",
+     "newer_than_basemap": null,
+     "provenance": "an estimate derived from measured radar (VV below -18 dB): water, smooth surfaces and shadow all show dark",
+     "state": "available",
+     "title": "Possible standing water from radar, 6 Dec 2026 (an estimate)"
+    },
+    {
+     "credit": "Environment Agency, Flood Map for Planning - Flood Zones",
+     "date": "2026-12-07",
+     "id": "site:repd-6502:floodzones",
+     "kind": "flood-zones",
+     "licence": "not stated by the service",
+     "newer_than_basemap": null,
+     "provenance": "a published planning dataset (Environment Agency Flood Map for Planning), clipped to the box; not an event",
+     "state": "available",
+     "title": "Environment Agency flood zones (planning context, not an event): 222 areas in the box"
+    },
+    {
+     "credit": "Environment Agency flood and river level data from the real-time data API (Beta)",
+     "date": "2026-12-07T03:23:10Z",
+     "id": "site:repd-6502:floodnow",
+     "kind": "flood-snapshot",
+     "licence": "Open Government Licence v3.0 (Environment Agency real-time flood-monitoring API)",
+     "newer_than_basemap": null,
+     "provenance": "EA warnings and river levels as of the run; a snapshot, not live",
+     "state": "available",
+     "title": "Flood warnings and river levels as of 2026-12-07 03:23 UTC (not live): 0 warnings in force, 1 station within 5 km"
+    }
+   ]
+  },
+  {
+   "basemap_newest_capture": "2025-06-13",
+   "box_bounds_bng": [
+    491020.0,
+    408010.0,
+    496020.0,
+    413010.0
+   ],
+   "box_bounds_wgs84": [
+    -0.6273282050277714,
+    53.55993555484627,
+    -0.5503318127532909,
+    53.60575376600152
+   ],
+   "bytes": 6088730,
+   "files": 74,
+   "generated_utc": "2026-12-07T03:21:13Z",
+   "id": "repd-6557",
+   "manifest_sha256": "f30372675e7a417f43de09d2202f4749f80bff9216543503404f29c2d9aae96a",
+   "name": "Little Crow Solar Park",
+   "repd_ref": "6557",
+   "views": [
+    {
+     "credit": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+     "date": "2025-06-13",
+     "id": "site:repd-6557:basemap",
+     "kind": "basemap",
+     "licence": "Esri terms of use",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri World Imagery, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri World Imagery basemap, captured 13 Jun 2025"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2025-06-13",
+     "id": "site:repd-6557:wayback:3692",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 13 Jun 2025 (Vantor, 0.3 m), published 18 Nov 2026"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2021-05-13",
+     "id": "site:repd-6557:wayback:49999",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 13 May 2021 (Maxar, 0.3 m), published 31 Jul 2025"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2020-08-08",
+     "id": "site:repd-6557:wayback:47568",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 8 Aug 2020 (Maxar, 0.5 m), published 1 Sep 2021"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2018-09-29",
+     "id": "site:repd-6557:wayback:29260",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 29 Sep 2018 (Maxar, 0.5 m), published 16 Dec 2020"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2018-09-29",
+     "id": "site:repd-6557:wayback:4756",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 29 Sep 2018 (DigitalGlobe, 0.5 m), published 12 Dec 2019"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2016-02-23",
+     "id": "site:repd-6557:wayback:15212",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 23 Feb 2016 (DigitalGlobe, 0.5 m), published 4 Oct 2017"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2011-09-29",
+     "id": "site:repd-6557:wayback:6678",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 29 Sep 2011 (Microsoft, 0.3 m), published 7 Dec 2016"
+    },
+    {
+     "credit": "Esri World Imagery Wayback: Esri, Maxar, Earthstar Geographics, and the GIS User Community (provider per capture below)",
+     "date": "2015-04-22",
+     "id": "site:repd-6557:wayback:4222",
+     "kind": "wayback",
+     "licence": "Esri terms of use (displayed from Esri, never copied)",
+     "newer_than_basemap": null,
+     "provenance": "not stored here: Esri Wayback, shown from Esri at view time",
+     "state": "available",
+     "title": "Esri Wayback picture captured 22 Apr 2015 (DigitalGlobe, 0.5 m), published 25 Oct 2016"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-12-03",
+     "id": "site:repd-6557:s2:2026-12-03",
+     "kind": "optical",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "measured: Copernicus Sentinel-2 L2A surface reflectance (B04, B03, B02), resampled to the box grid at 10 m",
+     "state": "available",
+     "title": "Sentinel-2 true colour, captured 3 Dec 2026 (10 m), newer than the basemap"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2025",
+     "date": "2025-11-28",
+     "id": "site:repd-6557:s2:2025-11-28",
+     "kind": "optical",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "measured: Copernicus Sentinel-2 L2A surface reflectance (B04, B03, B02), resampled to the box grid at 10 m",
+     "state": "available",
+     "title": "Sentinel-2 true colour, captured 28 Nov 2025 (10 m), newer than the basemap"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-09-22",
+     "id": "site:repd-6557:s2:2026-09-22",
+     "kind": "optical",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "measured: Copernicus Sentinel-2 L2A surface reflectance (B04, B03, B02), resampled to the box grid at 10 m",
+     "state": "available",
+     "title": "Sentinel-2 true colour, captured 22 Sep 2026 (10 m), newer than the basemap"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-08-08",
+     "id": "site:repd-6557:s2:2026-08-08",
+     "kind": "optical",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "measured: Copernicus Sentinel-2 L2A surface reflectance (B04, B03, B02), resampled to the box grid at 10 m",
+     "state": "available",
+     "title": "Sentinel-2 true colour, captured 8 Aug 2026 (10 m), newer than the basemap"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2025-2026",
+     "date": "2026-12-03",
+     "id": "site:repd-6557:change:2025-11-28:2026-12-03",
+     "kind": "change",
+     "licence": "Copernicus Sentinel data terms (free, full and open)",
+     "newer_than_basemap": true,
+     "provenance": "derived from two measured Sentinel-2 scenes (a simple NDVI difference); not a classification",
+     "state": "available",
+     "title": "Change in vegetation index, 28 Nov 2025 to 3 Dec 2026 (simple NDVI difference, not a classification)"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-12-06",
+     "id": "site:repd-6557:s1:2026-12-06",
+     "kind": "radar",
+     "licence": "CC-BY-4.0",
+     "newer_than_basemap": null,
+     "provenance": "measured: Copernicus Sentinel-1 radiometrically terrain-corrected backscatter (VV), on the box grid",
+     "state": "available",
+     "title": "Sentinel-1 radar (VV), captured 6 Dec 2026; sees through cloud"
+    },
+    {
+     "credit": "Contains modified Copernicus Sentinel data 2026",
+     "date": "2026-12-06",
+     "id": "site:repd-6557:s1water:2026-12-06",
+     "kind": "radar-water",
+     "licence": "CC-BY-4.0",
+     "newer_than_basemap": null,
+     "provenance": "an estimate derived from measured radar (VV below -18 dB): water, smooth surfaces and shadow all show dark",
+     "state": "available",
+     "title": "Possible standing water from radar, 6 Dec 2026 (an estimate)"
+    },
+    {
+     "credit": "Environment Agency, Flood Map for Planning - Flood Zones",
+     "date": "2026-12-07",
+     "id": "site:repd-6557:floodzones",
+     "kind": "flood-zones",
+     "licence": "not stated by the service",
+     "newer_than_basemap": null,
+     "provenance": "a published planning dataset (Environment Agency Flood Map for Planning), clipped to the box; not an event",
+     "state": "available",
+     "title": "Environment Agency flood zones (planning context, not an event): 10 areas in the box"
+    },
+    {
+     "credit": "Environment Agency flood and river level data from the real-time data API (Beta)",
+     "date": "2026-12-07T03:21:13Z",
+     "id": "site:repd-6557:floodnow",
+     "kind": "flood-snapshot",
+     "licence": "Open Government Licence v3.0 (Environment Agency real-time flood-monitoring API)",
+     "newer_than_basemap": null,
+     "provenance": "EA warnings and river levels as of the run; a snapshot, not live",
+     "state": "available",
+     "title": "Flood warnings and river levels as of 2026-12-07 03:21 UTC (not live): 0 warnings in force, 0 stations within 5 km"
+    }
+   ]
+  }
+ ],
+ "source": {
+  "artifact": {
+   "digest": "sha256:cd4e2413e67e7d35cae082b6c85fee548832acd70c702a0b07e688a8938c1dc1",
+   "digest_checked": true,
+   "id": "16025414730",
+   "name": "site-imagery-47741748570",
+   "zip_sha256": "cd4e2413e67e7d35cae082b6c85fee548832acd70c702a0b07e688a8938c1dc1"
+  },
+  "head_sha": "309b4c4a9b3edaaaaf9e1b6cc71ef011929b1a32",
+  "index_sha256": "18a9fb14e32a156eede3fd3877dac83ac91642b2788db92f8813413ade857c29",
+  "repo": "Ventusltd/data-grid-gb",
+  "run": "47741748570",
+  "workflow": "site-imagery"
+ }
+}
