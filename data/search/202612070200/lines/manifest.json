@@ -1,0 +1,219 @@
+{
+ "schema": "drone-view.search-dataset.v1",
+ "dataset": "lines",
+ "generation": "202612070200",
+ "description": "Power lines and cables mapped in OpenStreetMap, by voltage class, as GridAtlas atlas-v9 publishes them; one row per mapped run with its own mapped vertices.",
+ "partition_key": "voltage_class",
+ "licence": "ODbL-1.0",
+ "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+ "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+ "sources": [
+  {
+   "name": "GridAtlas atlas-v9 grid_400kv.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/grid_400kv.geojson",
+   "bytes": 1469778,
+   "sha256": "5f5fbec83f9ce307b47ddc6e7277743f0bba1a2445b0f3ca50a9a1806146e993"
+  },
+  {
+   "name": "GridAtlas atlas-v9 grid_275kv.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/grid_275kv.geojson",
+   "bytes": 1022297,
+   "sha256": "b72ddfe4c58e4d3f1bcd92f3e4c1bf4750c95416d995dfe53c155125551ee875"
+  },
+  {
+   "name": "GridAtlas atlas-v9 grid_220kv.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/grid_220kv.geojson",
+   "bytes": 62037,
+   "sha256": "c00259f41260a6662c97b4f5b90b72fac59fe1e7f50330a9e5b6892b24cb88b2"
+  },
+  {
+   "name": "GridAtlas atlas-v9 grid_132kv.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/grid_132kv.geojson",
+   "bytes": 2835649,
+   "sha256": "2ffe85e52c0c9b6b42cf76be92c4a5f150617ace36a34db68acdbf49b633057e"
+  },
+  {
+   "name": "GridAtlas atlas-v9 grid_66kv.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/grid_66kv.geojson",
+   "bytes": 597394,
+   "sha256": "eb875e641d9f70a2a730e051a604cf3a7858283faa2c24632857ca53e32f020f"
+  }
+ ],
+ "notes": [
+  "Vertices are the source way's own mapped points, in order; nothing is simplified here.",
+  "Overhead or underground is not recorded in these files and is not claimed here.",
+  "Length is a straight-line sum between mapped points (R 6,378,137 m)."
+ ],
+ "counts": {
+  "400": 4106,
+  "275": 2935,
+  "220": 126,
+  "132": 6227,
+  "66": 1171
+ },
+ "columns": [
+  {
+   "name": "line_id",
+   "type": "INTEGER"
+  },
+  {
+   "name": "part",
+   "type": "INTEGER"
+  },
+  {
+   "name": "name",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "name_norm",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operator",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "voltage_tag",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "voltage_class",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "n_points",
+   "type": "INTEGER"
+  },
+  {
+   "name": "length_m",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "min_lat",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "max_lat",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "min_lon",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "max_lon",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "lats",
+   "type": "DOUBLE[]"
+  },
+  {
+   "name": "lons",
+   "type": "DOUBLE[]"
+  }
+ ],
+ "files": [
+  {
+   "path": "voltage_class=400/part-0.parquet",
+   "partition": {
+    "voltage_class": "400"
+   },
+   "rows": 4106,
+   "bytes": 569512,
+   "sha256": "425ccf8b1f47dc45dd110b695afbcb0fbcf54517c223ef0f6ef1070dfa7baefb"
+  },
+  {
+   "path": "voltage_class=275/part-0.parquet",
+   "partition": {
+    "voltage_class": "275"
+   },
+   "rows": 2935,
+   "bytes": 366381,
+   "sha256": "365bec5765bcf0da88dd69641e8c09db7a3c4372346b5700119766044b04565e"
+  },
+  {
+   "path": "voltage_class=220/part-0.parquet",
+   "partition": {
+    "voltage_class": "220"
+   },
+   "rows": 126,
+   "bytes": 32388,
+   "sha256": "5f1e9391d1b12fdb75e980b0d53855153379df8a0eb92ab2423207094f2ac5fc"
+  },
+  {
+   "path": "voltage_class=132/part-0.parquet",
+   "partition": {
+    "voltage_class": "132"
+   },
+   "rows": 6227,
+   "bytes": 1239997,
+   "sha256": "092b996d64d78c0249b4b61eb56bf5c9821b210e6d11ecf4851dba338100edb0"
+  },
+  {
+   "path": "voltage_class=66/part-0.parquet",
+   "partition": {
+    "voltage_class": "66"
+   },
+   "rows": 1171,
+   "bytes": 279421,
+   "sha256": "9da988bef3c9b6bbe5d7df68cd42a8dcea64b534d1faa0f2cd30901d1d703c42"
+  }
+ ],
+ "rows": 14565,
+ "bytes": 2487699,
+ "builder": {
+  "path": "search/build/build_search_plane.py",
+  "sha256": "9665909fb4b7d2bb32cdc2905a7fe5898fdd0885ba1aee08c458d6e367ca18cd"
+ },
+ "engine": {
+  "duckdb": "1.1.3",
+  "reader": "DuckDB-WASM 1.29.0 (DuckDB core 1.1.1)"
+ },
+ "parquet": {
+  "compression": "ZSTD",
+  "row_group_size": 4096,
+  "hive_style_paths": true,
+  "read_with": "hive_partitioning = false (the key is also a column)"
+ }
+}

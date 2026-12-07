@@ -1,0 +1,201 @@
+{
+ "schema": "drone-view.search-dataset.v1",
+ "dataset": "places",
+ "generation": "202612070200",
+ "description": "Named places to find by name or postcode.",
+ "partition_key": "kind",
+ "licence": "ODbL-1.0",
+ "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+ "sources": [
+  {
+   "name": "GridAtlas atlas-v9 airports.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/airports.geojson",
+   "bytes": 119565,
+   "sha256": "f150c5f9475b0e1fbdc6cd2b7d029edd056bcec472fb9afa4ff6a86429ead0d3"
+  },
+  {
+   "name": "GridAtlas atlas-v9 railways.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/railways.geojson",
+   "bytes": 508860,
+   "sha256": "7c033aad138273e8a45bbcc7d8a948356e97ca44a0f20805953266812ad54046"
+  },
+  {
+   "name": "GridAtlas atlas-v9 datacentres.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/datacentres.geojson",
+   "bytes": 42849,
+   "sha256": "fe09a05fb185ddb781fd660168f3477fef35c9de1e7ab357db0890930b922fd5"
+  },
+  {
+   "name": "GridAtlas atlas-v9 power_plants.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/power_plants.geojson",
+   "bytes": 35625,
+   "sha256": "c7478e14724602fc378afc6257ef2cadb7c540ac1e60ce87717f0ffeab072bdf"
+  },
+  {
+   "name": "GridAtlas atlas-v9 industrial_offtakers.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/industrial_offtakers.geojson",
+   "bytes": 1295615,
+   "sha256": "c41d16dcbd59f0be1cdbe922861224766568c900bc0f93aace57a09fa392d47e"
+  }
+ ],
+ "notes": [
+  "Named points only; an unnamed point is left out, not given a made-up name.",
+  "Towns and postcode units (OS Open Names) are not in this generation: the OS download is not reachable from the build machine. The search-plane workflow builds them in GitHub Actions; until then a postcode is found through the REPD register's own postcodes only."
+ ],
+ "counts": {
+  "airport": 810,
+  "rail_station": 3596,
+  "datacentre": 240,
+  "power_plant": 178,
+  "industrial_site": 5878
+ },
+ "columns": [
+  {
+   "name": "place_id",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "name",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "name_norm",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "kind",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "subtype",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operator",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "postcode",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "postcode_norm",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "area",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "lat",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "lon",
+   "type": "DOUBLE"
+  }
+ ],
+ "files": [
+  {
+   "path": "kind=airport/part-0.parquet",
+   "partition": {
+    "kind": "airport"
+   },
+   "rows": 810,
+   "bytes": 29259,
+   "sha256": "a1b88755abb18ee07ce7e86ff950d77cb9922fb76abe00787a8cfe6c1dd9a763"
+  },
+  {
+   "path": "kind=rail_station/part-0.parquet",
+   "partition": {
+    "kind": "rail_station"
+   },
+   "rows": 3596,
+   "bytes": 109585,
+   "sha256": "c716de233fcb92b06b39b113bbf6383df546aca76e7d26d426df84b0953e5a9e"
+  },
+  {
+   "path": "kind=datacentre/part-0.parquet",
+   "partition": {
+    "kind": "datacentre"
+   },
+   "rows": 240,
+   "bytes": 10923,
+   "sha256": "37e8065346940527f79622cca1e13e5f0cb252b8f43059811c31e6b4934f397c"
+  },
+  {
+   "path": "kind=power_plant/part-0.parquet",
+   "partition": {
+    "kind": "power_plant"
+   },
+   "rows": 178,
+   "bytes": 9212,
+   "sha256": "b6ed6bbf74ec76d878b203b70d27576e49e00c7f72706de3c9c55a1884119f39"
+  },
+  {
+   "path": "kind=industrial_site/part-0.parquet",
+   "partition": {
+    "kind": "industrial_site"
+   },
+   "rows": 5878,
+   "bytes": 209385,
+   "sha256": "324eee38030d1538c803e5e924cdf116d3c7acda82485f59b7a28bb9996413e2"
+  }
+ ],
+ "rows": 10702,
+ "bytes": 368364,
+ "builder": {
+  "path": "search/build/build_search_plane.py",
+  "sha256": "9665909fb4b7d2bb32cdc2905a7fe5898fdd0885ba1aee08c458d6e367ca18cd"
+ },
+ "engine": {
+  "duckdb": "1.1.3",
+  "reader": "DuckDB-WASM 1.29.0 (DuckDB core 1.1.1)"
+ },
+ "parquet": {
+  "compression": "ZSTD",
+  "row_group_size": 4096,
+  "hive_style_paths": true,
+  "read_with": "hive_partitioning = false (the key is also a column)"
+ }
+}

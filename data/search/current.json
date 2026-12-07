@@ -1,0 +1,5 @@
+{
+ "schema": "drone-view.search-pointer.v1",
+ "generation": "202612070200",
+ "rule": "Generations under data/search/ are never edited. Going to another generation, or back, is a change to this file only."
+}

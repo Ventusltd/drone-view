@@ -1,0 +1,159 @@
+{
+ "schema": "drone-view.search-dataset.v1",
+ "dataset": "substations",
+ "generation": "202612070200",
+ "description": "Substations mapped in OpenStreetMap, as GridAtlas atlas-v9 publishes them; one row per substation and voltage class it carries.",
+ "partition_key": "voltage_class",
+ "licence": "ODbL-1.0",
+ "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+ "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+ "sources": [
+  {
+   "name": "GridAtlas atlas-v9 grid_substations.geojson",
+   "repository": "Ventusltd/gridatlas",
+   "commit": "7425d7121e7f2adbcdc7fec458c76122fc5c0682",
+   "release": "202608300453-atlas-v9",
+   "date": "2026-08-30",
+   "upstream": "OpenStreetMap contributors",
+   "licence": "ODbL-1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors (ODbL 1.0), via GridAtlas atlas-v9",
+   "path": "atlas/releases/202608300453-atlas-v9/data/grid_substations.geojson",
+   "bytes": 1192748,
+   "sha256": "87976435766a58ddf19c99540b58cd7f18a224148af42ba55075d8851f9e6251"
+  }
+ ],
+ "notes": [
+  "A substation with no voltage tag is class \"unknown\": never 0 kV and never another class.",
+  "A substation is in every class it carries (Bicker Fen 400/132 kV is in class 400 and in class 132), so a voltage is never hidden behind the top one.",
+  "220 kV is its own class, not 275 kV.",
+  "Locations are OpenStreetMap points, not surveyed."
+ ],
+ "counts": {
+  "substations": 5800,
+  "rows": 8782
+ },
+ "columns": [
+  {
+   "name": "sub_id",
+   "type": "INTEGER"
+  },
+  {
+   "name": "name",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "name_norm",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operator",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "voltage_tag",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "voltages_kv",
+   "type": "DOUBLE[]"
+  },
+  {
+   "name": "top_kv",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "voltage_class",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "lat",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "lon",
+   "type": "DOUBLE"
+  }
+ ],
+ "files": [
+  {
+   "path": "voltage_class=132/part-0.parquet",
+   "partition": {
+    "voltage_class": "132"
+   },
+   "rows": 1359,
+   "bytes": 50042,
+   "sha256": "2c63f519e218f2a5f3aeaf4400ef7117c1d6a02457b079fa27cc461f45a1c49c"
+  },
+  {
+   "path": "voltage_class=220/part-0.parquet",
+   "partition": {
+    "voltage_class": "220"
+   },
+   "rows": 20,
+   "bytes": 2807,
+   "sha256": "39207c79abb4cf490caef782a29f053aa8a645f047cc944c66cdd4ac09ffceb8"
+  },
+  {
+   "path": "voltage_class=275/part-0.parquet",
+   "partition": {
+    "voltage_class": "275"
+   },
+   "rows": 259,
+   "bytes": 12079,
+   "sha256": "d71c9755fe598adbdd4ff7053175a62cdb1de45719191184857bf2dfe127e4fc"
+  },
+  {
+   "path": "voltage_class=33/part-0.parquet",
+   "partition": {
+    "voltage_class": "33"
+   },
+   "rows": 4399,
+   "bytes": 149430,
+   "sha256": "0dd09e9458b929b9b507e71135e70b7129b8e952cb1998f47d7761adc186ff43"
+  },
+  {
+   "path": "voltage_class=400/part-0.parquet",
+   "partition": {
+    "voltage_class": "400"
+   },
+   "rows": 278,
+   "bytes": 12562,
+   "sha256": "0b9c4ead344bb67469ee4441bca54d39e386d812538d8a96f88bbd2fae6f1a4f"
+  },
+  {
+   "path": "voltage_class=66/part-0.parquet",
+   "partition": {
+    "voltage_class": "66"
+   },
+   "rows": 339,
+   "bytes": 14616,
+   "sha256": "80a68f838d83fea7ab482075a4f431c8ad1809472671f95dbd7e1acc4cad573b"
+  },
+  {
+   "path": "voltage_class=below_20/part-0.parquet",
+   "partition": {
+    "voltage_class": "below_20"
+   },
+   "rows": 2128,
+   "bytes": 74073,
+   "sha256": "4b804adae421102a3ecdebb4af5df41379972371e444e402c60eac80da3a7d50"
+  }
+ ],
+ "rows": 8782,
+ "bytes": 315609,
+ "builder": {
+  "path": "search/build/build_search_plane.py",
+  "sha256": "9665909fb4b7d2bb32cdc2905a7fe5898fdd0885ba1aee08c458d6e367ca18cd"
+ },
+ "engine": {
+  "duckdb": "1.1.3",
+  "reader": "DuckDB-WASM 1.29.0 (DuckDB core 1.1.1)"
+ },
+ "parquet": {
+  "compression": "ZSTD",
+  "row_group_size": 4096,
+  "hive_style_paths": true,
+  "read_with": "hive_partitioning = false (the key is also a column)"
+ }
+}

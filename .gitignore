@@ -1,2 +1,4 @@
+node_modules/
+.ext/
 __pycache__/
 *.pyc
