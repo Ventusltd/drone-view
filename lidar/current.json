@@ -1,0 +1,6 @@
+{
+ "schema": "drone-view.lidar-current.v1",
+ "note": "Nothing is published yet. A product with no entry here is not live; Drone View then keeps its ordinary ground and says so.",
+ "terrain": {},
+ "substations": null
+}
