@@ -27,7 +27,7 @@ about a year earlier, a change picture, Sentinel-1 radar with a standing-water e
 ## Layout
 ```
 imagery/
-  current.json                                    pointer: which generation is live (nothing yet)
+  current.json                                    pointer: the generation and sites Drone View reads, and on-screen caveats
   sites/<YYYYMMDDHHMM>-<data-grid-gb run>/        one data-grid-gb site-imagery run
       import.json  index.json  run-report.json
       <site-id>/manifest.json                     data-grid-gb.site-imagery.v1: box, scenes checked, views, SHA-256 of every file
@@ -54,3 +54,12 @@ National runs (1,726 boxes) are not stored here: they are Release generations in
    zip's SHA-256 against the artifact digest GitHub records, imports and verifies it, runs the size guard, and pushes
    branch `imagery/import-sites-<run>` for review. Never main; `current.json` is not changed.
 3. **Going live**: one change to `current.json`, after Drone View's phone checks pass with the views drawn.
+   - `generation`, `index` and `index_sha256` name one generation and its `index.json`; `sites` lists the sites Drone View
+     may show from it (exactly the index's sites), or is `null` when nothing is published.
+   - `sites.<id>.caveats` maps a view id to its caveat, from the by-eye check named in `checked`. A view listed there is
+     shown only with that text on screen. Caveats are plain sentences, 320 characters at most, with no percentages.
+   - `tests/imagery-current.test.mjs` refuses a pointer whose generation does not verify against its `import.json`, or
+     whose sites or caveat views do not match the index and the manifests (checks, `npm test`, on every pull request).
+   - Drone View's site is meant to read this pointer through cosmic's explore-code workflow, which copies the named
+     generation to the site as `site-imagery/` beside `lidar/` at build time. That workflow step waits for the
+     coordinator's push; until it lands, nothing on the site reads this pointer.
