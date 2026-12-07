@@ -1,0 +1,50 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "drone-view.lidar-generation-manifest.v1",
+ "title": "Manifest of one LiDAR generation folder in drone-view",
+ "type": "object",
+ "required": ["schema", "label", "product", "generation", "source", "inputs", "survey", "files"],
+ "properties": {
+  "schema": {"const": "drone-view.lidar-generation-manifest.v1"},
+  "label": {"const": "estimated from LiDAR, not a survey"},
+  "product": {"enum": ["terrain", "substations"]},
+  "generation": {"type": "string", "pattern": "^[0-9]{12}-[0-9A-Za-z]+$"},
+  "source": {
+   "type": "object",
+   "required": ["repo", "run", "manifest_sha256"],
+   "properties": {
+    "repo": {"type": "string"}, "run": {"type": "string"}, "release": {"type": "string"},
+    "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+   }
+  },
+  "inputs": {
+   "type": "array", "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["publisher", "product", "licence", "attribution"],
+    "properties": {
+     "publisher": {"type": "string"}, "product": {"type": "string"}, "licence": {"type": "string"},
+     "attribution": {"type": "string"}, "tile_id": {"type": "string"},
+     "decoded_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+    }
+   }
+  },
+  "survey": {
+   "type": "object",
+   "required": ["years", "as_built_check"],
+   "properties": {
+    "years": {"type": "array", "items": {"type": "integer"}, "description": "empty means not known; never invented"},
+    "as_built_check": {"type": "string"}
+   }
+  },
+  "footprints": {"type": "object", "properties": {"licence": {"const": "ODbL-1.0"}, "attribution": {"type": "string"}}},
+  "files": {
+   "type": "object",
+   "description": "every file in the generation folder, by path relative to it",
+   "additionalProperties": {
+    "type": "object", "required": ["bytes", "sha256"],
+    "properties": {"bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+   }
+  }
+ }
+}
