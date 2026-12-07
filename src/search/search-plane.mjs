@@ -207,8 +207,12 @@ export async function openDuckDBWasm(duckdb, bundles, { key = '__DRONE_VIEW_DUCK
   if (held) return held.promise;
   const promise = (async () => {
     const b = await duckdb.selectBundle(bundles);
-    const db = new duckdb.AsyncDuckDB(new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING), new Worker(b.mainWorker));
-    await db.instantiate(b.mainModule, b.pthreadWorker);
+    // a worker from another origin (jsDelivr) cannot be started directly: start it from a same-origin blob that imports it
+    // (Explore Code's search.html and GridAtlas's broker do the same)
+    const here = globalThis.location && globalThis.location.origin;
+    const blob = here && !String(b.mainWorker).startsWith(here) ? URL.createObjectURL(new Blob([`importScripts(${JSON.stringify(b.mainWorker)});`], { type: 'text/javascript' })) : null;
+    const db = new duckdb.AsyncDuckDB(new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING), new Worker(blob || b.mainWorker));
+    try { await db.instantiate(b.mainModule, b.pthreadWorker); } finally { if (blob) URL.revokeObjectURL(blob); }
     const conn = await db.connect();
     return { db, conn, query: duckdbWasmQuery(conn) };
   })();

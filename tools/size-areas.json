@@ -5,7 +5,7 @@
     "Code (shell + cartridges)": { "default": true, "paths": ["src/", "tools/", "tests/", "search/", ".github/", "docs/"] },
     "Search plane (Parquet for DuckDB-WASM)": { "paths": ["data/search/"] },
     "Drawing tiles (lines, pylons)": { "paths": ["data/tiles/"] },
-    "LiDAR (derived height tiles, pmtiles, hillshade)": { "paths": ["data/lidar/"] },
+    "LiDAR (derived height tiles, pmtiles, hillshade)": { "paths": ["lidar/", "data/lidar/"] },
     "Headroom": { "paths": [] }
   }
 }
