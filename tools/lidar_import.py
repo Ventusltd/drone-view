@@ -112,10 +112,15 @@ SUB_LABEL = "estimated from LiDAR, not a survey"
 
 
 def import_substations(src_root: Path, generation: str, source_repo: str, ref: str, root: Path,
-                       allowance_mb: float = 5, lidar_mb: float = 300, with_mesh: bool = True) -> dict:
+                       allowance_mb: float = 5, lidar_mb: float = 300, with_mesh: bool = False,
+                       source_commit: str | None = None) -> dict:
     """Copy one verified data-grid-gb lidar-substations generation (a checked-out folder) into
     lidar/substations/<generation>/. Every file is checked against the SHA-256 in its site manifest first; a site
-    folder may hold only the known product files; nothing is written unless all of it checks out."""
+    folder may hold only the known product files; nothing is written unless all of it checks out.
+    mesh.glb is left out unless with_mesh (coordinator's ruling, 7 Dec 2026): Drone View draws the massing on a 2D canvas
+    from height.png and ground.png, the meshes are for 3D viewers, and what is committed here stays in history for ever.
+    Each file left out is named in the manifest's "omitted" list with its bytes, its SHA-256 (checked like the rest) and
+    where it lives: the source repository, the commit when given (source_commit), the ref and the path."""
     if not GEN_ID.match(generation):
         raise SystemExit(f"refused: generation must look like 202612070303-47738562099, got {generation!r}")
     src = src_root / "lidar-substations" / generation
@@ -125,6 +130,7 @@ def import_substations(src_root: Path, generation: str, source_repo: str, ref: s
     if dest.exists():
         raise SystemExit(f"refused: {dest} exists (generations are immutable)")
     files: dict[str, bytes] = {}
+    omitted: list[dict] = []
     inputs, years, sites = {}, set(), []
     for name in ("index.json", "run-report.json"):
         if (src / name).is_file():
@@ -146,6 +152,9 @@ def import_substations(src_root: Path, generation: str, source_repo: str, ref: s
             if not rec or hashlib.sha256(b).hexdigest() != rec["sha256"]:
                 raise SystemExit(f"refused: {d.name}/{p.name} does not match its manifest")
             if p.name == "mesh.glb" and not with_mesh:
+                omitted.append({"path": f"{d.name}/{p.name}", "bytes": len(b), "sha256": rec["sha256"],
+                                "lives_in": {"repo": source_repo, "commit": source_commit, "ref": ref,
+                                             "path": f"lidar-substations/{generation}/{d.name}/{p.name}"}})
                 continue
             if len(b) > FILE_MAX:
                 raise SystemExit(f"refused: {d.name}/{p.name} is over 50 MB")
@@ -173,12 +182,14 @@ def import_substations(src_root: Path, generation: str, source_repo: str, ref: s
     yrs = sorted(years)
     manifest = {
         "schema": SCHEMA, "label": LABEL, "product": "substations", "generation": generation, "sites": sites,
-        "source": {"repo": source_repo, "ref": ref, "run": generation.split("-", 1)[1],
+        "source": {"repo": source_repo, "ref": ref, "commit": source_commit, "run": generation.split("-", 1)[1],
                    "manifest_sha256": hashlib.sha256(files["index.json"]).hexdigest()},
         "inputs": list(inputs.values()),
         "survey": {"years": yrs, "as_built_check": ("survey years " + f"{yrs[0]}-{yrs[-1]}" if yrs else
                    "survey years not stated by the source: the current equipment geometry has not been verified")},
-        "meshes": "included" if with_mesh else "left out (rasters, footprints and towers.json are what Drone View draws)",
+        "meshes": "included" if with_mesh else ("left out: Drone View draws the massing on a 2D canvas from height.png and ground.png; "
+                                                "each mesh stays in the source repository, named below in omitted"),
+        "omitted": omitted,
         "files": {k: {"bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()} for k, b in sorted(files.items())},
     }
     for k, b in files.items():
@@ -187,7 +198,8 @@ def import_substations(src_root: Path, generation: str, source_repo: str, ref: s
         p.write_bytes(b)
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     return {"generation": generation, "path": str(dest.relative_to(root)), "sites": sites, "files": len(files),
-            "bytes": total, "lidar_line_bytes": lidar_bytes(root)}
+            "bytes": total, "omitted": len(omitted), "omitted_bytes": sum(o["bytes"] for o in omitted),
+            "lidar_line_bytes": lidar_bytes(root)}
 
 
 def verify(gen_dir: Path) -> list[str]:
@@ -220,12 +232,19 @@ def main(argv=None) -> int:
     sb.add_argument("--src-root", type=Path, required=True); sb.add_argument("--generation", required=True)
     sb.add_argument("--source-repo", default="Ventusltd/data-grid-gb"); sb.add_argument("--ref", default="main")
     sb.add_argument("--root", type=Path, default=Path(".")); sb.add_argument("--allowance-mb", type=float, default=5)
-    sb.add_argument("--lidar-mb", type=float, default=300); sb.add_argument("--no-mesh", action="store_true")
+    sb.add_argument("--lidar-mb", type=float, default=300)
+    sb.add_argument("--with-mesh", action="store_true", help="also copy mesh.glb (left out by default)")
+    sb.add_argument("--no-mesh", action="store_true", help="the default; kept so older calls still work")
+    sb.add_argument("--source-commit", default=None, help="the source commit the generation was read at (recorded)")
     v = sub.add_parser("verify"); v.add_argument("dirs", type=Path, nargs="+")
     a = ap.parse_args(argv)
     if a.cmd == "substations":
+        if a.with_mesh and a.no_mesh:
+            raise SystemExit("refused: --with-mesh and --no-mesh together")
+        if a.source_commit is not None and not re.fullmatch(r"[0-9a-f]{40}", a.source_commit):
+            raise SystemExit("refused: --source-commit must be a full 40-character commit")
         r = import_substations(a.src_root, a.generation, a.source_repo, a.ref, a.root, a.allowance_mb, a.lidar_mb,
-                               with_mesh=not a.no_mesh)
+                               with_mesh=a.with_mesh, source_commit=a.source_commit)
         print(json.dumps(r))
         return 0
     if a.cmd == "import":
