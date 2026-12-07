@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 test('this repository is within every line of docs/BUDGET.md', () => {
   const r = guard(ROOT);
   assert.ok(r.ok, r.red.join('; '));
-  assert.deepEqual(readBudget(readFileSync(path.join(ROOT, 'docs/BUDGET.md'), 'utf8')).map(b => b.mb), [50, 300, 200, 300, 150]);
+  assert.deepEqual(readBudget(readFileSync(path.join(ROOT, 'docs/BUDGET.md'), 'utf8')).map(b => b.mb), [50, 300, 200, 300, 50, 100]);
 });
 
 function tree(files) {
