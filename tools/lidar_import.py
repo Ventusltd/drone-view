@@ -106,6 +106,90 @@ def import_square(tarball: Path, square: str, source_repo: str, release: str, ru
             "lidar_line_bytes": lidar_bytes(root)}
 
 
+SITE_FILE = re.compile(r"^(height|ground|classes|preview)\.png$|^(manifest|towers)\.json$|^mesh\.glb$")
+GEN_ID = re.compile(r"^\d{12}-\d+$")
+SUB_LABEL = "estimated from LiDAR, not a survey"
+
+
+def import_substations(src_root: Path, generation: str, source_repo: str, ref: str, root: Path,
+                       allowance_mb: float = 5, lidar_mb: float = 300, with_mesh: bool = True) -> dict:
+    """Copy one verified data-grid-gb lidar-substations generation (a checked-out folder) into
+    lidar/substations/<generation>/. Every file is checked against the SHA-256 in its site manifest first; a site
+    folder may hold only the known product files; nothing is written unless all of it checks out."""
+    if not GEN_ID.match(generation):
+        raise SystemExit(f"refused: generation must look like 202612070303-47738562099, got {generation!r}")
+    src = src_root / "lidar-substations" / generation
+    if not (src / "index.json").is_file():
+        raise SystemExit(f"refused: {src} has no index.json")
+    dest = root / "lidar" / "substations" / generation
+    if dest.exists():
+        raise SystemExit(f"refused: {dest} exists (generations are immutable)")
+    files: dict[str, bytes] = {}
+    inputs, years, sites = {}, set(), []
+    for name in ("index.json", "run-report.json"):
+        if (src / name).is_file():
+            files[name] = (src / name).read_bytes()
+    for d in sorted(p for p in src.iterdir() if p.is_dir()):
+        if not re.fullmatch(r"[a-z0-9-]{1,64}", d.name):
+            raise SystemExit(f"refused: unexpected folder {d.name!r}")
+        mbytes = (d / "manifest.json").read_bytes()
+        m = json.loads(mbytes)
+        if m.get("label") != SUB_LABEL:
+            raise SystemExit(f"refused: {d.name}: label missing or changed")
+        for p in sorted(d.iterdir()):
+            if not p.is_file() or not SITE_FILE.match(p.name):
+                raise SystemExit(f"refused: unexpected file {d.name}/{p.name}")
+            if p.name == "manifest.json":
+                continue
+            rec = m.get("files", {}).get(p.name)
+            b = p.read_bytes()
+            if not rec or hashlib.sha256(b).hexdigest() != rec["sha256"]:
+                raise SystemExit(f"refused: {d.name}/{p.name} does not match its manifest")
+            if p.name == "mesh.glb" and not with_mesh:
+                continue
+            if len(b) > FILE_MAX:
+                raise SystemExit(f"refused: {d.name}/{p.name} is over 50 MB")
+            files[f"{d.name}/{p.name}"] = b
+        files[f"{d.name}/manifest.json"] = mbytes
+        sites.append(d.name)
+        years.update(int(y) for y in (m.get("survey", {}).get("years") or []))
+        for i in m.get("inputs", []):
+            key = (i.get("source") or i.get("publisher") or "?", i.get("product") or "?", i.get("licence"))
+            inputs[key] = {"publisher": key[0], "product": key[1], "licence": key[2] or "not stated",
+                           "attribution": i.get("attribution") or "not stated", "decoded_sha256": None}
+        fp = m.get("footprint", {})
+        if fp.get("licence"):
+            inputs[("footprints", fp.get("licence"), "")] = {"publisher": "OpenStreetMap contributors",
+                                                             "product": "substation footprints", "licence": fp["licence"],
+                                                             "attribution": fp.get("attribution") or "(c) OpenStreetMap contributors",
+                                                             "decoded_sha256": None}
+    if not sites:
+        raise SystemExit("refused: the generation holds no site folder")
+    total = sum(len(b) for b in files.values())
+    if total > allowance_mb * 1e6:
+        raise SystemExit(f"refused: {total:,} B is over the allowance of {allowance_mb} MB (lidar/README.md)")
+    if lidar_bytes(root) + total > lidar_mb * 1e6:
+        raise SystemExit("refused: the LiDAR line of docs/BUDGET.md would be passed")
+    yrs = sorted(years)
+    manifest = {
+        "schema": SCHEMA, "label": LABEL, "product": "substations", "generation": generation, "sites": sites,
+        "source": {"repo": source_repo, "ref": ref, "run": generation.split("-", 1)[1],
+                   "manifest_sha256": hashlib.sha256(files["index.json"]).hexdigest()},
+        "inputs": list(inputs.values()),
+        "survey": {"years": yrs, "as_built_check": ("survey years " + f"{yrs[0]}-{yrs[-1]}" if yrs else
+                   "survey years not stated by the source: the current equipment geometry has not been verified")},
+        "meshes": "included" if with_mesh else "left out (rasters, footprints and towers.json are what Drone View draws)",
+        "files": {k: {"bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()} for k, b in sorted(files.items())},
+    }
+    for k, b in files.items():
+        p = dest / k
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b)
+    (dest / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    return {"generation": generation, "path": str(dest.relative_to(root)), "sites": sites, "files": len(files),
+            "bytes": total, "lidar_line_bytes": lidar_bytes(root)}
+
+
 def verify(gen_dir: Path) -> list[str]:
     """Every file in a generation folder against its manifest; extra or missing files are problems too."""
     m = json.loads((gen_dir / "manifest.json").read_text())
@@ -132,8 +216,18 @@ def main(argv=None) -> int:
     i.add_argument("--source-repo", required=True); i.add_argument("--release", required=True)
     i.add_argument("--run", required=True); i.add_argument("--root", type=Path, default=Path("."))
     i.add_argument("--square-mb", type=float, default=20); i.add_argument("--lidar-mb", type=float, default=300)
+    sb = sub.add_parser("substations")
+    sb.add_argument("--src-root", type=Path, required=True); sb.add_argument("--generation", required=True)
+    sb.add_argument("--source-repo", default="Ventusltd/data-grid-gb"); sb.add_argument("--ref", default="main")
+    sb.add_argument("--root", type=Path, default=Path(".")); sb.add_argument("--allowance-mb", type=float, default=5)
+    sb.add_argument("--lidar-mb", type=float, default=300); sb.add_argument("--no-mesh", action="store_true")
     v = sub.add_parser("verify"); v.add_argument("dirs", type=Path, nargs="+")
     a = ap.parse_args(argv)
+    if a.cmd == "substations":
+        r = import_substations(a.src_root, a.generation, a.source_repo, a.ref, a.root, a.allowance_mb, a.lidar_mb,
+                               with_mesh=not a.no_mesh)
+        print(json.dumps(r))
+        return 0
     if a.cmd == "import":
         r = import_square(a.tarball, a.square, a.source_repo, a.release, a.run, a.root, a.square_mb, a.lidar_mb)
         print(json.dumps(r))

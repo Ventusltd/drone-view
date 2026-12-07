@@ -12,6 +12,15 @@ on:
     paths: ['tools/lidar_import.py', 'tests/test_lidar_import.py', '.github/workflows/lidar-import.yml']
   workflow_dispatch:
     inputs:
+      product:
+        description: 'terrain (a Release tarball) or substations (a data-grid-gb lidar-substations generation)'
+        default: 'terrain'
+      generation:
+        description: 'substations only: the data-grid-gb generation folder, e.g. 202612070303-47738562099'
+        default: ''
+      ref:
+        description: 'substations only: the data-grid-gb branch or commit holding it'
+        default: 'main'
       square:
         description: 'OS 10 km square (TR06 = Cleve Hill)'
         default: 'TR06'
@@ -51,6 +60,9 @@ jobs:
       SOURCE_REPO: ${{ github.event.inputs.source_repo }}
       RELEASE: ${{ github.event.inputs.release }}
       RUN: ${{ github.event.inputs.run }}
+      PRODUCT: ${{ github.event.inputs.product }}
+      GENERATION: ${{ github.event.inputs.generation }}
+      REF: ${{ github.event.inputs.ref }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -63,14 +75,38 @@ jobs:
           echo "$SOURCE_REPO" | grep -Eq '^Ventusltd/[A-Za-z0-9._-]+$' || { echo "::error::source must be a Ventusltd repository"; exit 1; }
           echo "$RELEASE" | grep -Eq '^[a-z0-9._-]+$' || { echo "::error::bad release tag"; exit 1; }
           echo "$RUN" | grep -Eq '^[0-9]+$' || { echo "::error::run must be a number"; exit 1; }
+          case "$PRODUCT" in terrain|substations) ;; *) echo "::error::product must be terrain or substations"; exit 1;; esac
+          if [ "$PRODUCT" = substations ]; then
+            echo "$GENERATION" | grep -Eq '^[0-9]{12}-[0-9]+$' || { echo "::error::generation must look like 202612070303-47738562099"; exit 1; }
+            echo "$REF" | grep -Eq '^[A-Za-z0-9._/-]+$' || { echo "::error::bad ref"; exit 1; }
+          fi
       - name: Offline tests first
         run: python -m unittest discover -s tests
+      - name: Substations - fetch the generation folder from data-grid-gb (public; sparse, that folder only)
+        if: env.PRODUCT == 'substations'
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch "$REF" https://github.com/Ventusltd/data-grid-gb "$RUNNER_TEMP/dg"
+          git -C "$RUNNER_TEMP/dg" sparse-checkout set "lidar-substations/$GENERATION"
+          ls -la "$RUNNER_TEMP/dg/lidar-substations/$GENERATION"
+      - name: Substations - import, verify, report bytes
+        if: env.PRODUCT == 'substations'
+        run: |
+          set -euo pipefail
+          out=$(python tools/lidar_import.py substations --src-root "$RUNNER_TEMP/dg" --generation "$GENERATION" --ref "$REF")
+          echo "$out"
+          path=$(python -c 'import json,sys; print(json.loads(sys.argv[1])["path"])' "$out")
+          python tools/lidar_import.py verify "$path"
+          echo "IMPORT_PATH=$path" >> "$GITHUB_ENV"
+          echo "BRANCH_TAG=substations-${GENERATION}" >> "$GITHUB_ENV"
+          { echo "## LiDAR import (substations)"; echo; echo '```'; echo "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Download the Release asset (public)
+        if: env.PRODUCT == 'terrain'
         run: |
           mkdir -p "$RUNNER_TEMP/rel"
           gh release download "$RELEASE" -R "$SOURCE_REPO" -p '*-tiles.tar.gz' -D "$RUNNER_TEMP/rel"
           ls -l "$RUNNER_TEMP/rel"; sha256sum "$RUNNER_TEMP"/rel/*
       - name: Import, verify, and report bytes against the budget
+        if: env.PRODUCT == 'terrain'
         run: |
           set -euo pipefail
           out=$(python tools/lidar_import.py import --tarball "$RUNNER_TEMP"/rel/*-tiles.tar.gz --square "$SQUARE" \
@@ -79,15 +115,15 @@ jobs:
           path=$(python -c 'import json,sys; print(json.loads(sys.argv[1])["path"])' "$out")
           python tools/lidar_import.py verify "$path"
           echo "IMPORT_PATH=$path" >> "$GITHUB_ENV"
+          echo "BRANCH_TAG=$(echo "$SQUARE" | tr 'A-Z' 'a-z')-${RUN}" >> "$GITHUB_ENV"
           { echo "## LiDAR import"; echo; echo '```'; echo "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Push branch lidar/import-<square>-<run> for review (never main)
         run: |
           set -euo pipefail
-          sq=$(echo "$SQUARE" | tr 'A-Z' 'a-z')
-          branch="lidar/import-${sq}-${RUN}"
+          branch="lidar/import-${BRANCH_TAG}"
           git checkout -b "$branch"
           git add -- "$IMPORT_PATH"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "lidar: import ${SQUARE} terrain tiles from ${SOURCE_REPO} ${RELEASE} (run ${RUN}); estimated from LiDAR, not a survey"
+            commit -m "lidar: import ${IMPORT_PATH} (${PRODUCT}); estimated from LiDAR, not a survey"
           git push origin "HEAD:refs/heads/${branch}"
           echo "Branch ${branch} pushed: open a pull request to store it; current.json is not changed." >> "$GITHUB_STEP_SUMMARY"
