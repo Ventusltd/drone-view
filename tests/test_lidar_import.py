@@ -117,5 +117,74 @@ class TestImport(unittest.TestCase):
                 self.run_import(td, t)
 
 
+def sub_generation(root: Path, gen="202612070303-47738562099", tamper=False, extra=None):
+    """A small data-grid-gb lidar-substations generation: two sites with their product files and manifests."""
+    import hashlib
+    g = root / "lidar-substations" / gen
+    for site in ("cleve-hill", "thorpe-marsh"):
+        d = g / site
+        d.mkdir(parents=True)
+        files = {"height.png": b"\x89PNG h" + site.encode(), "ground.png": b"\x89PNG g", "classes.png": b"\x89PNG c",
+                 "preview.png": b"\x89PNG p", "mesh.glb": b"glTF" + b"\0" * 100, "towers.json": b"{}"}
+        for k, b in files.items():
+            (d / k).write_bytes(b)
+        m = {"label": li.SUB_LABEL, "files": {k: {"bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()} for k, b in files.items()},
+             "survey": {"years": []}, "footprint": {"licence": "ODbL-1.0", "attribution": "(c) OpenStreetMap contributors"},
+             "inputs": [{"source": "Environment Agency", "product": "LIDAR Composite DTM 1 m", "licence": "OGL-3.0",
+                         "attribution": "Contains Environment Agency information"}]}
+        (d / "manifest.json").write_text(json.dumps(m))
+    (g / "index.json").write_text('{"sites": []}')
+    (g / "run-report.json").write_text('{"requests_per_host": {"data.source.coop": 16}}')
+    if tamper:
+        (g / "cleve-hill" / "height.png").write_bytes(b"changed")
+    if extra:
+        (g / "cleve-hill" / extra).write_bytes(b"x")
+    return g
+
+
+class TestSubstations(unittest.TestCase):
+    def test_import_verify_and_licences(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td); src = td / "src"; out = td / "out"; out.mkdir()
+            sub_generation(src)
+            r = li.import_substations(src, "202612070303-47738562099", "Ventusltd/data-grid-gb", "main", out)
+            g = out / r["path"]
+            self.assertEqual(r["sites"], ["cleve-hill", "thorpe-marsh"])
+            m = json.loads((g / "manifest.json").read_text())
+            self.assertEqual(m["product"], "substations")
+            self.assertIn("not been verified", m["survey"]["as_built_check"])
+            self.assertEqual(sorted(i["licence"] for i in m["inputs"]), ["ODbL-1.0", "OGL-3.0"])
+            self.assertIn("cleve-hill/mesh.glb", m["files"])
+            self.assertEqual(li.verify(g), [])
+
+    def test_no_mesh(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td); src = td / "src"; out = td / "out"; out.mkdir()
+            sub_generation(src)
+            r = li.import_substations(src, "202612070303-47738562099", "x", "main", out, with_mesh=False)
+            m = json.loads((out / r["path"] / "manifest.json").read_text())
+            self.assertFalse(any(k.endswith("mesh.glb") for k in m["files"]))
+            self.assertEqual(li.verify(out / r["path"]), [])
+
+    def test_refuses_tampered_or_unexpected_files_and_writes_nothing(self):
+        for kw in ({"tamper": True}, {"extra": "notes.txt"}, {"extra": "points.laz"}):
+            with tempfile.TemporaryDirectory() as td:
+                td = Path(td); src = td / "src"; out = td / "out"; out.mkdir()
+                sub_generation(src, **kw)
+                with self.assertRaises(SystemExit, msg=str(kw)):
+                    li.import_substations(src, "202612070303-47738562099", "x", "main", out)
+                self.assertFalse((out / "lidar").exists())
+
+    def test_generation_name_and_immutability(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td); src = td / "src"; out = td / "out"; out.mkdir()
+            sub_generation(src)
+            with self.assertRaises(SystemExit):
+                li.import_substations(src, "../evil", "x", "main", out)
+            li.import_substations(src, "202612070303-47738562099", "x", "main", out)
+            with self.assertRaises(SystemExit):
+                li.import_substations(src, "202612070303-47738562099", "x", "main", out)
+
+
 if __name__ == "__main__":
     unittest.main()
