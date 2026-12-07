@@ -1,5 +1,30 @@
 {
  "schema": "drone-view.imagery-current.v1",
- "note": "Nothing is published yet. A site with no entry here has no dated views in Drone View; its ordinary ground stays and says so.",
- "sites": null
+ "note": "Drone View reads only the generation named here, and only the sites listed under sites. A site with no entry has no dated views; its ordinary ground stays and says so. A view listed under a site's caveats is shown only with its caveat on screen. Illustrative public data, not live.",
+ "generation": "202612070325-47741748570",
+ "index": "sites/202612070325-47741748570/index.json",
+ "index_sha256": "18a9fb14e32a156eede3fd3877dac83ac91642b2788db92f8813413ade857c29",
+ "checked": {
+  "by": "V2-S1, a by-eye check of every picture in this generation, 7 Dec 2026",
+  "verdict": "no hold: every view can be shown; the six views named under caveats only with their caveat on screen",
+  "record": "Ventusltd/neural-link-between-agents SESSIONS/2026-12-05-EXPLORE-CODE-20/SWARM-20261206/school/V2-S1-SATELLITE-CHECK.md"
+ },
+ "sites": {
+  "repd-6557": {
+   "name": "Little Crow Solar Park",
+   "caveats": {
+    "site:repd-6557:s2:2025-11-28": "A steam plume from the steelworks shows at the west edge, about 1 km² and 2 km from the site, with coloured fringes from Sentinel-2's bands.",
+    "site:repd-6557:change:2025-11-28:2026-12-03": "Inside the survey box the strong fall is the new tracks, perimeter and compound. More of it lies outside the box: crop changes in the fields to the north, and works surfaces. The striped block at the east edge was already there in Nov 2025, and the plume leaves green speckle at the west edge."
+   }
+  },
+  "repd-6502": {
+   "name": "Cleve Hill Solar Project",
+   "caveats": {
+    "site:repd-6502:s2:2025-11-23": "Small clouds and their shadows on the east edge and over the Swale, and thin haze over the estuary. The farm is plainly visible.",
+    "site:repd-6502:s2:2026-08-25": "One cloud shadow over fields in the south-east.",
+    "site:repd-6502:change:2025-11-23:2026-11-23": "This change is the tide, not construction: most of the strong fall is the Swale and its creeks at a different tide, with haze in 2025. The farm was built before both dates, and its panel blocks show no strong fall.",
+    "site:repd-6502:s1water:2026-12-06": "Most of the radar-dark area is the Swale channel, with real ponds south of the farm. About 9 ha of specks on the panel blocks are panel faces, not water."
+   }
+  }
+ }
 }
